@@ -565,6 +565,13 @@ from turning into a long search.
 - Rooms: the same issues with a second and third model reviewing the first, on the isolated harness, to show what a
   second opinion adds in tokens and what it catches.
 
+## License
+
+The data, results, charts and write-ups in this repository are licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): you may
+share and adapt them for any purpose, including commercially, as long as you credit GPULogy AI LLC and link back here.
+The full text is in [LICENSE](LICENSE).
+
 ---
 
 LetThemBuild is made by GPULogy AI LLC · [letthembuild.com](https://letthembuild.com)
