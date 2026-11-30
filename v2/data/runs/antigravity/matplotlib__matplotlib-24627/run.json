@@ -1,0 +1,39 @@
+{
+  "setup": "antigravity",
+  "instance_id": "matplotlib__matplotlib-24627",
+  "repo": "matplotlib/matplotlib",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-15T09:58:26.474Z",
+  "wallSeconds": 2400,
+  "exitCode": 1,
+  "timedOut": true,
+  "filesChanged": [],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": false,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "uncached": 424168,
+        "cacheRead": 11562851,
+        "cacheWrite": 0,
+        "output": 144787,
+        "total": 12131806,
+        "reportedTotal": 502802
+      }
+    },
+    "total": 12131806,
+    "calls": 1,
+    "costUsd": null,
+    "complete": true
+  }
+}

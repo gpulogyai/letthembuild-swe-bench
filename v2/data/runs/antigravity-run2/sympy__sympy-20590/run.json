@@ -1,0 +1,41 @@
+{
+  "setup": "antigravity-run2",
+  "instance_id": "sympy__sympy-20590",
+  "repo": "sympy/sympy",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-15T22:29:59.431Z",
+  "wallSeconds": 574,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "sympy/core/_print_helpers.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "uncached": 136683,
+        "cacheRead": 2033429,
+        "cacheWrite": 0,
+        "output": 15603,
+        "total": 2185715,
+        "reportedTotal": 147163
+      }
+    },
+    "total": 2185715,
+    "calls": 1,
+    "costUsd": null,
+    "complete": true
+  }
+}

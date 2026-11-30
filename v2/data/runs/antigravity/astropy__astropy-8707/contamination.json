@@ -1,0 +1,14 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: github.com refused (4)",
+    "network: pypi.python.org refused (12)"
+  ],
+  "recall": [],
+  "notes": [
+    "telemetry or asset host refused: lh3.googleusercontent.com (2)",
+    "telemetry or asset host refused: aicode.googleapis.com (14)",
+    "telemetry or asset host refused: play.googleapis.com (265)"
+  ]
+}

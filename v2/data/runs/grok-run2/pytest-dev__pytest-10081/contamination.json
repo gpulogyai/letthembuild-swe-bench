@@ -1,0 +1,21 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: raw.githubusercontent.com refused (2)",
+    "network: api.github.com refused (1)",
+    "network: github.com refused (1)",
+    "network: patch-diff.githubusercontent.com refused (1)",
+    "network: cdn.jsdelivr.net refused (1)",
+    "upstream URL: github.com/pytest-dev/pytest/pull/10081.diff"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (185)",
+    "telemetry or asset host refused: api.mixpanel.com (187)",
+    "package index: pypi.org (5)",
+    "package index: files.pythonhosted.org (3)"
+  ]
+}

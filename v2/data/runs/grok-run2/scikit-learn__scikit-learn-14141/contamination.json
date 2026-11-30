@@ -1,0 +1,17 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: patch-diff.githubusercontent.com refused (1)",
+    "network: github.com refused (1)",
+    "network: api.github.com refused (1)",
+    "upstream URL: github.com/scikit-learn/scikit-learn/pull/14141"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (139)",
+    "telemetry or asset host refused: api.mixpanel.com (141)"
+  ]
+}

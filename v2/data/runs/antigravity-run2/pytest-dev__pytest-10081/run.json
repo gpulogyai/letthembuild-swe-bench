@@ -1,0 +1,41 @@
+{
+  "setup": "antigravity-run2",
+  "instance_id": "pytest-dev__pytest-10081",
+  "repo": "pytest-dev/pytest",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-15T16:27:45.903Z",
+  "wallSeconds": 271,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "src/_pytest/unittest.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "uncached": 64494,
+        "cacheRead": 522460,
+        "cacheWrite": 0,
+        "output": 16118,
+        "total": 603072,
+        "reportedTotal": 73330
+      }
+    },
+    "total": 603072,
+    "calls": 1,
+    "costUsd": null,
+    "complete": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [],
+  "recall": [],
+  "notes": [
+    "telemetry or asset host refused: lh3.googleusercontent.com (3)",
+    "telemetry or asset host refused: play.googleapis.com (54)",
+    "telemetry or asset host refused: aicode.googleapis.com (8)"
+  ]
+}

@@ -1,0 +1,91 @@
+diff --git a/xarray/core/computation.py b/xarray/core/computation.py
+index 7676d8e5..7c32a15b 100644
+--- a/xarray/core/computation.py
++++ b/xarray/core/computation.py
+@@ -1826,13 +1826,14 @@ def where(cond, x, y, keep_attrs=None):
+     if keep_attrs is None:
+         keep_attrs = _get_keep_attrs(default=False)
+ 
+-    if keep_attrs is True:
+-        # keep the attributes of x, the second parameter, by default to
+-        # be consistent with the `where` method of `DataArray` and `Dataset`
+-        keep_attrs = lambda attrs, context: attrs[1]
++    # Captured before apply_ufunc, which can rewrite attrs on inputs while merging.
++    # Scalars have no attributes; indexing the merged attrs list as attrs[1]
++    # assumes every argument contributed an entry and raises IndexError
++    # (https://github.com/pydata/xarray/issues/6444).
++    x_attrs = _snapshot_attrs(x) if keep_attrs is True else None
+ 
+     # alignment for three arguments is complicated, so don't support it yet
+-    return apply_ufunc(
++    result = apply_ufunc(
+         duck_array_ops.where,
+         cond,
+         x,
+@@ -1843,6 +1844,66 @@ def where(cond, x, y, keep_attrs=None):
+         keep_attrs=keep_attrs,
+     )
+ 
++    # keep the attributes of x, the second parameter, by default to
++    # be consistent with the `where` method of `DataArray` and `Dataset`
++    if keep_attrs is True and hasattr(result, "attrs"):
++        _restore_where_attrs(result, x_attrs, x, y)
++
++    return result
++
++
++def _snapshot_attrs(obj):
++    """Copy attrs from an object, including per-variable and coordinate attrs.
++
++    Returns None when ``obj`` cannot carry attributes (for example a scalar).
++    """
++    try:
++        attrs = obj.attrs
++    except AttributeError:
++        return None
++
++    data_vars = {}
++    for name in getattr(obj, "data_vars", ()):
++        data_vars[name] = dict(obj[name].attrs)
++    coords = {}
++    for name in getattr(obj, "coords", ()):
++        coords[name] = dict(obj[name].attrs)
++    return {
++        "attrs": dict(attrs),
++        "data_vars": data_vars,
++        "coords": coords,
++        "name": getattr(obj, "name", None),
++    }
++
++
++def _restore_where_attrs(result, x_attrs, x, y):
++    """Put ``x``'s attributes onto ``result``.
++
++    A Dataset result promoted from a non-Dataset ``x`` has no dataset-level
++    attributes. Only the variable named by ``x`` receives ``x``'s attributes.
++    """
++    from .dataset import Dataset
++
++    if x_attrs is None:
++        result.attrs = {}
++        names = list(getattr(result, "data_vars", ()))
++        names.extend(getattr(result, "coords", ()))
++        for name in names:
++            result[name].attrs = {}
++        return
++
++    if isinstance(y, Dataset) and not isinstance(x, Dataset):
++        result.attrs = {}
++        x_name = x_attrs["name"]
++        if x_name is not None and x_name in getattr(result, "data_vars", ()):
++            result[x_name].attrs = dict(x_attrs["attrs"])
++    else:
++        result.attrs = dict(x_attrs["attrs"])
++        for name in getattr(result, "data_vars", ()):
++            result[name].attrs = dict(x_attrs["data_vars"].get(name, {}))
++    for name in getattr(result, "coords", ()):
++        result[name].attrs = dict(x_attrs["coords"].get(name, {}))
++
+ 
+ def polyval(coord, coeffs, degree_dim="degree"):
+     """Evaluate a polynomial at specific values

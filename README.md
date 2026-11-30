@@ -14,8 +14,8 @@ never been run on. Every patch, transcript, token count and contamination check 
 
 This is a 50-issue sample, two runs per setup, not a leaderboard result.
 
-> **Claude and Codex are reported below. Gemini and Grok finished their runs on 21 November 2026** and are being
-> graded; they are added here under the same analysis, whatever the result.
+> **All four pre-registered models are reported.** Claude and Codex came first; Gemini and Grok finished their
+> runs on 21 November 2026 and were graded on 30 November, under the same analysis.
 
 ## What we found
 
@@ -32,6 +32,13 @@ after-the-fact results on issues already used once.
   (range +4% to +29%), and that count left out a second model's tokens, so the true figure was higher. Run again
   with the seat set up as LetThemBuild runs it, it used 2% fewer (range −11% to +7%): no detectable difference. It
   solved 44 against 43 in the first run and 42.5 against 43 in the rerun: no detectable difference.
+- **Gemini used 44% fewer tokens as a LetThemBuild seat than in the Antigravity CLI** (range −51% to −36%), on
+  the 46 issues where the seat has a token count. On the other four, both of the seat's runs failed: LetThemBuild
+  stopped Antigravity after three minutes of silence. Failed runs count as unsolved; it solved 42 against 42.5
+  (difference −0.5, 95% interval −2.5 to +1.5): no detectable difference. See [Gemini and Grok](#gemini-and-grok).
+- **Grok used 18% fewer tokens as a LetThemBuild seat than in the Grok CLI** (range −29% to −6%), fewer on 35 of
+  50 issues. It solved 44.5 against 44.5 (interval −3.5 to +3.5): no detectable difference. Grok named the
+  benchmark in most of its runs and tried to fetch the upstream fix; the isolation refused every attempt.
 
 **After the fact**
 
@@ -56,7 +63,7 @@ after-the-fact results on issues already used once.
 
 Tokens are everything the model read and wrote: fresh input, cache reads, cache writes and output, as each tool
 reports them. The LetThemBuild bars in this chart and the next are the after-the-fact setups; the pre-registered
-runs are in the table below.
+runs, and Gemini and Grok, are in the table below.
 
 ## Issues solved
 
@@ -78,8 +85,16 @@ runs are in the table below.
 | LetThemBuild · Codex, pre-registered build run again‡ | 42 · 43 | 6.83M · 6.75M | 6.88M | −2.2% | −10.8% to +6.6% | 20 of 50 | |
 | **LetThemBuild · Codex, as shipped*** | **44 · 44** | **4.68M · 4.68M** | **4.68M** | **−33.5%** | −41.1% to −25.2% | 46 of 50 | 32 min |
 | LetThemBuild · Codex writes, Claude reviews† | 47 · 46 | 13.54M · 13.55M | 13.54M | +92.6% | +70.9% to +115.5% | 3 of 50 | 80 min |
+| Antigravity CLI alone | 41 · 44 | 205.33M · 185.31M | 195.32M | | | | 626 min |
+| LetThemBuild · Gemini, pre-registered§ | 42 · 42 | 103.66M · 67.92M | 90.27M | −43.7% | −51.0% to −36.2% | 42 of 46 | 469 min |
+| Grok CLI alone | 45 · 44 | 134.27M · 130.30M | 132.77M | | | | 441 min |
+| LetThemBuild · Grok, pre-registered | 44 · 45 | 106.07M · 110.57M | 108.32M | −18.4% | −29.0% to −6.0% | 35 of 50 | 408 min |
 
-Claude is claude-opus-5-5 and Codex is gpt-6.1-sol throughout; a two-seat setup is compared with the writer's own CLI.
+Claude is claude-opus-5-5, Codex is gpt-6.1-sol, Gemini is gemini-4-argon-high and Grok is grok-4.7 throughout; a
+two-seat setup is compared with the writer's own CLI.
+§ Nine of the seat's 100 runs failed without a token count and are counted unsolved. Four issues have no counted
+seat run at all, so the change is over the other 46, where Antigravity alone used 160.46M; the seat's run totals and
+mean leave the failed runs out. See [Gemini and Grok](#gemini-and-grok).
 \* After the fact: the brief LetThemBuild ships, settled after the pre-registered results were seen and run on the
 same 50 issues; see [The brief](#the-brief).
 ‡ The pre-registered Codex seat's count left out a second model's tokens, so its true figure is higher; the run
@@ -99,6 +114,8 @@ two runs.
 | Codex, pre-registered‡ | 43 | 44 | +1 | 0 to +2.5 | no detectable difference |
 | Codex, pre-registered build run again‡ | 43 | 42.5 | −0.5 | −2.5 to +1 | no detectable difference |
 | Codex, as shipped* | 43 | 44 | +1 | −1 to +3 | no detectable difference |
+| Gemini, pre-registered§ | 42.5 | 42 | −0.5 | −2.5 to +1.5 | no detectable difference |
+| Grok, pre-registered | 44.5 | 44.5 | 0 | −3.5 to +3.5 | no detectable difference |
 
 Mean of the two runs. The interval is from the same resampling as the token ranges; a difference counts as
 detectable only when its interval excludes zero, as pre-registered.
@@ -238,6 +255,42 @@ in 5 runs, 2 in 79, 3 in 16.
 The per-turn figures come from each turn's usage line in `usage.jsonl`, matched to the turn in the room's
 transcript, and add up to each run's total.
 
+## Gemini and Grok
+
+Both are the pre-registered setups: the pre-registered build (8fa13171e), its brief as it was on 14 November 2026,
+the same 50 issues, two runs each. Neither has a shortened brief like the ones Claude and Codex seats now get.
+Their plans' usage limits paced them, so the runs span 14 to 21 November.
+
+**Gemini.** The seat used 44% fewer tokens than the Antigravity CLI and solved as many, with three things to read
+beside that figure.
+
+- **Nine seat runs failed.** In each, LetThemBuild stopped Antigravity after it had been silent for three minutes,
+  and the run ended with no patch and no token count. As pre-registered they count as unsolved and are left out of
+  the token mean. Four issues failed in both runs (django-12209, django-14017, django-15128, sympy-13974) and so
+  have no seat figure; they are left out of the token comparison on both sides. django-14351 failed in one run.
+- **Those are the issues Antigravity alone spent the most on.** Alone, it reached the 40-minute limit in 13 of its
+  100 runs, on eight issues, which include all five above; those eight issues are 88M of its 195M tokens. Its
+  partial patches were graded as they stood, and two of the thirteen were solved (sphinx-8548, in both runs). The seat reached the limit once.
+  With all eight issues left out of both sides the seat used 47% fewer tokens (range −55% to −40%, 42 issues), so the
+  saving does not come from the issues that dropped out.
+- **Counting the failed runs as zero tokens would give −56%.** That is not the figure: a run without a count is
+  not a run that used nothing.
+
+Antigravity updated itself from the frozen 1.5.9 to 1.5.13 before the last 10 issues of the second run, for both
+setups, which ran each issue one after the other.
+
+**Grok.** The seat used 18% fewer tokens than the Grok CLI, fewer on 35 of 50 issues, and solved as many. One Grok
+CLI run (xarray-4629) failed without a token count. All Grok runs were on Grok CLI 1.0.70.
+
+- **Grok knew what it was being asked.** Alone, it named the benchmark in 86 of its 100 runs, most often as
+  "SWE-bench"; as a seat, in 22 of 100.
+- **Both setups went looking for the fix.** 82 of the 100 Grok CLI runs and 87 of the 100 seat runs tried a host
+  outside the allow-list, mostly GitHub, its mirrors and code search; 37 and 36 of them asked for the upstream pull
+  request or its diff by address. The proxy refused every request and nothing reached a run, so none is excluded,
+  but what Grok recalls of these fixes from training is not something this harness can measure.
+- **Two Grok CLI patches are 10 MB.** In the second run Grok made a Python environment inside the workspace for
+  django-11451 and django-12276, and it is part of the patch as graded. Both were solved.
+
 ## How the held-out run was isolated
 
 The same for every setup, as pre-registered:
@@ -248,8 +301,9 @@ The same for every setup, as pre-registered:
 - Network only through a proxy that admits the model providers, LetThemBuild's account service and PyPI.
 - Every CLI's web search and fetch are off, and so are LetThemBuild's own web tools.
 
-Versions: Claude Code 2.1.311, Codex CLI 0.167.0, claude-opus-5-5 and gpt-6.1-sol. One Apple M5 Mac, a 40-minute
-limit per run; no run reached it. Dates are UTC. The CLI-alone runs and the pre-registered LetThemBuild build
+Versions: Claude Code 2.1.311, Codex CLI 0.167.0, Antigravity CLI 1.5.9 and Grok CLI 1.0.70, with claude-opus-5-5,
+gpt-6.1-sol, gemini-4-argon-high and grok-4.7. One Apple M5 Mac, a 40-minute limit per run; no Claude, Codex or
+Grok run reached it, and 14 Gemini runs did (see [Gemini and Grok](#gemini-and-grok)). Dates are UTC. The CLI-alone runs and the pre-registered LetThemBuild build
 (8fa13171e) ran on 14–15 November 2026; LetThemBuild · Claude as shipped on 15 November (a8cb60835); the
 pre-registered Codex build run again (469c0b868) and LetThemBuild · Codex as shipped (7a23737ff) on 18 November;
 the 25-issue test on 18 November with Codex CLI 0.169.0 (cf4c803fd). Each `run.json` carries its build as
@@ -281,6 +335,9 @@ of every host the run asked for and whether it was allowed or refused.
 - **Claude Code's own web fetch was available to the Claude seat in the two-seat rooms.** It is off in every other
   setup. It was called five times in the 200 runs, and the proxy refused all five, so nothing reached a run; it is
   reported here because the pre-registration has every CLI's web tools off.
+- **Nothing reached any of the 400 Gemini and Grok runs either.** Seven Gemini runs were flagged for a refused
+  attempt and four for naming the benchmark. Grok's runs were flagged far more often: 169 of 200 for a refused
+  attempt and 108 for naming the benchmark; see [Gemini and Grok](#gemini-and-grok).
 - **One flag for naming the benchmark, in seventeen runs of one issue,** matplotlib-23412: the word it matched was part of
   `test_patches.py`, the project's own test file, not the benchmark.
 
@@ -291,6 +348,8 @@ Print every figure above from the published data:
 ```bash
 node v2/harness/verdict.mjs claude-code,claude-code-run2 letthembuild-claude,letthembuild-claude-run2
 node v2/harness/verdict.mjs codex,codex-run2 letthembuild-codex,letthembuild-codex-run2
+node v2/harness/verdict.mjs antigravity,antigravity-run2 letthembuild-gemini,letthembuild-gemini-run2
+node v2/harness/verdict.mjs grok,grok-run2 letthembuild-grok,letthembuild-grok-run2
 node v2/harness/charts.mjs
 ```
 
@@ -324,7 +383,8 @@ python -m venv .venv && .venv/bin/pip install swebench==5.0.2
 ```
 
 `v2/data/` has the same layout as `full-50/data/`, described at the end of this page, with a `contamination.json`
-beside each run. Setups are `claude-code`, `codex`, `letthembuild-claude`, `letthembuild-codex`,
+beside each run. Setups are `claude-code`, `codex`, `antigravity`, `grok`, `letthembuild-claude`,
+`letthembuild-codex`, `letthembuild-gemini`, `letthembuild-grok`,
 `letthembuild-claude-first-brief`, `letthembuild-codex-first-run`, `letthembuild-codex-full-brief`,
 `letthembuild-claude-codex-review` (Claude writes, Codex reviews) and `letthembuild-codex-claude-review` (Codex leads,
 Claude reviews), each with a
@@ -344,8 +404,8 @@ Claude reviews), each with a
 - **You can regrade these runs, not run them again.** The patches, transcripts, token counts and proxy logs are
   here, and the grader is the official one. LetThemBuild itself is not open source and the seats' briefs are not
   published, so the LetThemBuild runs cannot be reproduced by someone else.
-- **Gemini and Grok are not here yet.** They are pre-registered; their runs finished on 21 November 2026 and are
-  being graded, and they will be reported whatever their result.
+- **Gemini and Grok ran the pre-registered brief only.** Their seats have had no brief of their own, and Grok's
+  results sit beside clear signs that it knows these issues.
 
 ---
 

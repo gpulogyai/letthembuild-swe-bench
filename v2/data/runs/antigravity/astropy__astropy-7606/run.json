@@ -1,0 +1,41 @@
+{
+  "setup": "antigravity",
+  "instance_id": "astropy__astropy-7606",
+  "repo": "astropy/astropy",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-14T18:29:18.229Z",
+  "wallSeconds": 207,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "astropy/units/core.py"
+  ],
+  "versions": {
+    "claude": "2.1.311 (Claude Code)",
+    "codex": "codex-cli 0.167.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "uncached": 84506,
+        "cacheRead": 718897,
+        "cacheWrite": 0,
+        "output": 10630,
+        "total": 814033,
+        "reportedTotal": 90589
+      }
+    },
+    "total": 814033,
+    "calls": 1,
+    "costUsd": null,
+    "complete": true
+  }
+}

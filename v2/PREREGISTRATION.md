@@ -116,3 +116,15 @@ as "no detectable difference" unless the interval excludes zero. All four models
   285389b11: that commit plus the measurement hooks). Both are now given.
 - 2026-11-29, data: each run's `network.log`, the proxy's record of the hosts it asked for, is published beside its
   `contamination.json`.
+- 2026-11-30, reporting: Gemini and Grok are reported, graded on 30 November 2026 from runs made between 14 and 21
+  November. Both are the pre-registered setups and build.
+- 2026-11-30, analysis: an issue where one setup has no run with a token count has no token mean for it, which the
+  counting rules did not provide for; `verdict.mjs` had been adding it as zero. Such an issue is now left out of the
+  token comparison on both sides and listed, and still counts for issues solved. It applies to four issues of
+  LetThemBuild · Gemini and changes no earlier figure.
+- 2026-11-30, disclosure: Antigravity updated itself from the frozen 1.5.9 to 1.5.13 before the last 10 issues of the
+  second Gemini run, for the CLI alone and the LetThemBuild seat alike.
+- 2026-11-30, data: in two Grok patches that carry a Python environment Grok made in the workspace, this Mac's home
+  path inside that environment's files is replaced, as it is everywhere else; the fix itself is unchanged. The
+  Mac's name, printed once in a Gemini transcript, and two entries of the shell's search path that named other
+  installed tools are removed.

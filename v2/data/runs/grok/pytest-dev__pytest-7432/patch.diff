@@ -1,0 +1,29 @@
+diff --git a/changelog/7432.bugfix.rst b/changelog/7432.bugfix.rst
+new file mode 100644
+index 000000000..5c07330e6
+--- /dev/null
++++ b/changelog/7432.bugfix.rst
+@@ -0,0 +1 @@
++Fixed skip location reporting for ``pytest.mark.skip`` and ``pytest.mark.skipif`` when ``--runxfail`` is used. The flag now only affects xfail reporting.
+diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py
+index 7bd975e5a..e15baf456 100644
+--- a/src/_pytest/skipping.py
++++ b/src/_pytest/skipping.py
+@@ -291,7 +291,8 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]):
+             else:
+                 rep.outcome = "passed"
+                 rep.wasxfail = xfailed.reason
+-    elif (
++
++    if (
+         item._store.get(skipped_by_mark_key, True)
+         and rep.skipped
+         and type(rep.longrepr) is tuple
+@@ -299,6 +300,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]):
+         # skipped by mark.skipif; change the location of the failure
+         # to point to the item definition, otherwise it will display
+         # the location of where the skip exception was raised within pytest
++        # This must run even with --runxfail, which only affects xfail.
+         _, _, reason = rep.longrepr
+         filename, line = item.reportinfo()[:2]
+         assert line is not None

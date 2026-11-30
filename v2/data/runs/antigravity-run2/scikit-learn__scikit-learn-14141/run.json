@@ -1,0 +1,41 @@
+{
+  "setup": "antigravity-run2",
+  "instance_id": "scikit-learn__scikit-learn-14141",
+  "repo": "scikit-learn/scikit-learn",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-21T12:28:53.536Z",
+  "wallSeconds": 44,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "sklearn/utils/_show_versions.py"
+  ],
+  "versions": {
+    "claude": "2.1.330 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "uncached": 18977,
+        "cacheRead": 41833,
+        "cacheWrite": 0,
+        "output": 1677,
+        "total": 62487,
+        "reportedTotal": 20123
+      }
+    },
+    "total": 62487,
+    "calls": 1,
+    "costUsd": null,
+    "complete": true
+  }
+}

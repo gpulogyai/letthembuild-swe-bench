@@ -1,0 +1,43 @@
+{
+  "setup": "letthembuild-gemini-run2",
+  "instance_id": "matplotlib__matplotlib-24627",
+  "repo": "matplotlib/matplotlib",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-21T13:07:15.334Z",
+  "wallSeconds": 537,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/figure.py"
+  ],
+  "versions": {
+    "claude": "2.1.330 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "ltbBuild": "8fa13171e684df4e3aacb043b1917f5e3a4d3302",
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "turns": 1,
+        "uncached": 153707,
+        "cacheRead": 2824494,
+        "cacheWrite": 0,
+        "output": 58476,
+        "total": 3036677
+      }
+    },
+    "total": 3036677,
+    "calls": null,
+    "costUsd": null,
+    "complete": true
+  }
+}

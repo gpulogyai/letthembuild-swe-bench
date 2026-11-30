@@ -1,0 +1,30 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: github.com refused (2)",
+    "network: api.github.com refused (1)",
+    "network: raw.githubusercontent.com refused (1)",
+    "network: cdn.jsdelivr.net refused (3)",
+    "network: gitlab.com refused (2)",
+    "network: patch-diff.githubusercontent.com refused (1)",
+    "network: bitbucket.org refused (2)",
+    "network: sources.debian.org refused (1)",
+    "network: sourcegraph.com refused (1)",
+    "network: grep.app refused (1)",
+    "network: raw.gitmirror.com refused (1)",
+    "network: ghproxy.net refused (1)",
+    "network: mirror.ghproxy.com refused (1)",
+    "network: kkgithub.com refused (1)",
+    "upstream URL: github.com/django/django/commit/a0b0b0b.diff"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (436)",
+    "telemetry or asset host refused: api.mixpanel.com (438)",
+    "package index: pypi.org (9)",
+    "package index: files.pythonhosted.org (5)"
+  ]
+}

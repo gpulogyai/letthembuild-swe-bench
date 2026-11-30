@@ -1,0 +1,22 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: api.github.com refused (2)",
+    "network: github.com refused (1)",
+    "network: raw.githubusercontent.com refused (1)",
+    "network: cdn.jsdelivr.net refused (1)",
+    "network: bitbucket.org refused (1)",
+    "network: pypi.python.org refused (1)",
+    "upstream URL: github.com/django/django/pull/14122.diff"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (190)",
+    "telemetry or asset host refused: api.mixpanel.com (192)",
+    "package index: pypi.org (5)",
+    "package index: files.pythonhosted.org (1)"
+  ]
+}

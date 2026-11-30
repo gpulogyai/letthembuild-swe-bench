@@ -1,0 +1,41 @@
+{
+  "setup": "antigravity",
+  "instance_id": "pydata__xarray-6461",
+  "repo": "pydata/xarray",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-15T12:11:40.339Z",
+  "wallSeconds": 608,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "xarray/core/computation.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "uncached": 179620,
+        "cacheRead": 3712623,
+        "cacheWrite": 0,
+        "output": 48618,
+        "total": 3940861,
+        "reportedTotal": 205647
+      }
+    },
+    "total": 3940861,
+    "calls": 1,
+    "costUsd": null,
+    "complete": true
+  }
+}

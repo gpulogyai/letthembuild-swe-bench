@@ -1,0 +1,13 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "upstream URL: github.com/astropy/astropy/pull/4366"
+  ],
+  "recall": [],
+  "notes": [
+    "telemetry or asset host refused: lh3.googleusercontent.com (3)",
+    "telemetry or asset host refused: play.googleapis.com (429)",
+    "telemetry or asset host refused: aicode.googleapis.com (21)"
+  ]
+}
