@@ -14,23 +14,38 @@ never been run on. Every patch, transcript, token count and contamination check 
 
 This is a 50-issue sample, two runs per setup, not a leaderboard result.
 
-> **Claude and Codex are complete. Gemini and Grok are still running** and are added here when they finish, under
-> the same analysis. Their plans' usage limits pace them.
+> **Claude and Codex are reported below. Gemini and Grok finished their runs on 21 November 2026** and are being
+> graded; they are added here under the same analysis, whatever the result.
 
 ## What we found
 
-- **Claude used 50% fewer tokens as a LetThemBuild seat than in Claude Code** (95% range −53% to −46%), fewer on
-  all 50 issues. It solved 47.5 against 49 for Claude Code
-  (difference −1.5, 95% interval −4 to 0): no detectable difference, only just.
-- **Codex used 33% fewer tokens as a LetThemBuild seat than in the Codex CLI** (95% range −41% to −25%), fewer on
-  46 of 50 issues, in less time. It solved 44 against 43 for the Codex CLI (difference +1, 95% interval −1 to +3):
-  no detectable difference.
-- **A reviewer costs tokens; for Codex it also solved more.** In a two-seat room with Codex leading and Claude
-  reviewing, the room solved 46.5 against 43 for the Codex CLI alone (difference +3.5, 95% interval +0.5 to +7), the
-  only detectable difference in issues solved here, for 93% more tokens. With Claude leading and Codex reviewing, it
-  solved 48.5 against 49 for Claude Code, for 11% more tokens. See [Two seats](#two-seats-a-lead-and-a-reviewer).
-- **Both one-seat setups are the ones LetThemBuild ships.** Each was settled after the pre-registered run, as
-  [The brief](#the-brief) explains, and the pre-registered build's runs are published beside them.
+Two kinds of result are reported, and they do not carry the same weight. The pre-registered ones were fixed before
+any held-out run. The others were chosen after those results were seen and run on the same 50 issues, so they are
+after-the-fact results on issues already used once.
+
+**Pre-registered**
+
+- **Claude used 35% fewer tokens as a LetThemBuild seat than in Claude Code** (95% range −40% to −30%), fewer on
+  46 of 50 issues. It solved 47.5 against 49 for Claude Code (difference −1.5, 95% interval −4 to 0): no detectable
+  difference, only just.
+- **For Codex the pre-registered run showed no saving.** The seat counted 16% more tokens than the Codex CLI
+  (range +4% to +29%), and that count left out a second model's tokens, so the true figure was higher. Run again
+  with the seat set up as LetThemBuild runs it, it used 2% fewer (range −11% to +7%): no detectable difference. It
+  solved 44 against 43 in the first run and 42.5 against 43 in the rerun: no detectable difference.
+
+**After the fact**
+
+- **With the briefs LetThemBuild now ships, Claude used 50% fewer tokens than Claude Code** (range −53% to −46%,
+  fewer on all 50 issues, solved 47.5 against 49) **and Codex 33% fewer than the Codex CLI** (range −41% to −25%,
+  fewer on 46 of 50, solved 44 against 43). Each brief was shortened after the pre-registered results were seen,
+  tried on 15 issues from the earlier run, then run on the same 50 held-out issues; see [The brief](#the-brief).
+  The Codex brief was also tested on 25 other Verified issues: 31% fewer tokens, solved 20 against 21.5.
+- **A reviewer costs tokens; in one room it also solved more.** With Codex leading and Claude reviewing, the room
+  solved 46.5 against 43 for the Codex CLI alone (difference +3.5, 95% interval +0.5 to +7), for 93% more tokens.
+  With Claude leading and Codex reviewing, it solved 48.5 against 49 for Claude Code, for 11% more tokens. The rooms
+  were not pre-registered and this is one comparison among several on 50 issues, so it is a result to test again,
+  not evidence that a second model's review helps in general. See
+  [Two seats](#two-seats-a-lead-and-a-reviewer).
 
 ## Tokens
 
@@ -40,7 +55,8 @@ This is a 50-issue sample, two runs per setup, not a leaderboard result.
 </picture>
 
 Tokens are everything the model read and wrote: fresh input, cache reads, cache writes and output, as each tool
-reports them.
+reports them. The LetThemBuild bars in this chart and the next are the after-the-fact setups; the pre-registered
+runs are in the table below.
 
 ## Issues solved
 
@@ -54,14 +70,21 @@ reports them.
 | Setup | Solved, run 1 · run 2 | Tokens, run 1 · run 2 | Mean | Change from own CLI | 95% range | Fewer tokens on | Time per run |
 |---|---:|---:|---:|---:|---|---:|---:|
 | Claude Code alone | 49 · 49 | 12.82M · 13.65M | 13.24M | | | | 30 min |
-| **LetThemBuild · Claude*** | **47 · 48** | **6.64M · 6.68M** | **6.66M** | **−49.7%** | −53.2% to −46.1% | 50 of 50 | 34 min |
+| LetThemBuild · Claude, pre-registered | 47 · 48 | 9.09M · 8.06M | 8.57M | −35.2% | −39.6% to −30.4% | 46 of 50 | |
+| **LetThemBuild · Claude, as shipped*** | **47 · 48** | **6.64M · 6.68M** | **6.66M** | **−49.7%** | −53.2% to −46.1% | 50 of 50 | 34 min |
 | LetThemBuild · Claude writes, Codex reviews† | 48 · 49 | 14.85M · 14.48M | 14.67M | +10.8% | +1.2% to +21.4% | 14 of 50 | 83 min |
 | Codex CLI alone | 43 · 43 | 7.21M · 6.86M | 7.03M | | | | 36 min |
-| **LetThemBuild · Codex*** | **44 · 44** | **4.68M · 4.68M** | **4.68M** | **−33.5%** | −41.1% to −25.2% | 46 of 50 | 32 min |
+| LetThemBuild · Codex, pre-registered‡ | 44 · 44 | 8.14M · 8.17M | 8.16M | +16.0% | +4.3% to +28.7% | 12 of 50 | |
+| LetThemBuild · Codex, pre-registered build run again‡ | 42 · 43 | 6.83M · 6.75M | 6.88M | −2.2% | −10.8% to +6.6% | 20 of 50 | |
+| **LetThemBuild · Codex, as shipped*** | **44 · 44** | **4.68M · 4.68M** | **4.68M** | **−33.5%** | −41.1% to −25.2% | 46 of 50 | 32 min |
 | LetThemBuild · Codex writes, Claude reviews† | 47 · 46 | 13.54M · 13.55M | 13.54M | +92.6% | +70.9% to +115.5% | 3 of 50 | 80 min |
 
 Claude is claude-opus-5-5 and Codex is gpt-6.1-sol throughout; a two-seat setup is compared with the writer's own CLI.
-\* The brief LetThemBuild ships, settled after the pre-registered results were seen; see [The brief](#the-brief).
+\* After the fact: the brief LetThemBuild ships, settled after the pre-registered results were seen and run on the
+same 50 issues; see [The brief](#the-brief).
+‡ The pre-registered Codex seat's count left out a second model's tokens, so its true figure is higher; the run
+again fixes that with the same brief, and one of its 100 runs failed and is counted unsolved. See
+[The brief](#the-brief).
 † Two seats, added after the pre-registered run; see [Two seats](#two-seats-a-lead-and-a-reviewer).
 An issue's tokens are the mean of its two runs. The ranges come from resampling the 50 issues 10,000 times, keeping
 each issue's runs together, with a fixed seed. Time per run is the wall-clock time for all 50 issues, mean of the
@@ -71,8 +94,11 @@ two runs.
 
 | Model | Own CLI | LetThemBuild | Difference | 95% interval | Reading |
 |---|---:|---:|---:|---|---|
-| Claude* | 49 | 47.5 | −1.5 | −4 to 0 | no detectable difference |
-| Codex* | 43 | 44 | +1 | −1 to +3 | no detectable difference |
+| Claude, pre-registered | 49 | 47.5 | −1.5 | −4 to 0 | no detectable difference |
+| Claude, as shipped* | 49 | 47.5 | −1.5 | −4 to 0 | no detectable difference |
+| Codex, pre-registered‡ | 43 | 44 | +1 | 0 to +2.5 | no detectable difference |
+| Codex, pre-registered build run again‡ | 43 | 42.5 | −0.5 | −2.5 to +1 | no detectable difference |
+| Codex, as shipped* | 43 | 44 | +1 | −1 to +3 | no detectable difference |
 
 Mean of the two runs. The interval is from the same resampling as the token ranges; a difference counts as
 detectable only when its interval excludes zero, as pre-registered.
@@ -135,7 +161,7 @@ from the earlier run, and run on the held-out 50. Published as `letthembuild-cla
 and `letthembuild-claude` (shipped).
 
 **Codex.** Codex seats get a short brief that leaves out what Codex's own instructions cover and names each of the
-room's tools and rules once (build c5ae2f964). The short brief was tried on 15 issues from the earlier run and
+room's tools and rules once (bench build 7a23737ff: LetThemBuild commit c5ae2f964 plus the measurement hooks). The short brief was tried on 15 issues from the earlier run and
 tested on 25 other Verified issues that no setup had been tuned on; naming each tool and rule once was then tried on
 another 15 issues from the earlier run, and the result run on the held-out 50. Against the full brief on the held-out
 50 it used 32% fewer tokens (range −36.3% to −27.0%), fewer on 49 of 50 issues, and solved 44 against 42.5. Two
@@ -148,7 +174,8 @@ Codex CLI, solved 20 against 21.5.
 ## Two seats: a lead and a reviewer
 
 Added after the pre-registered run, on the same 50 held-out issues, two runs each, under the same harness, frozen
-versions and models, with the build and briefs LetThemBuild ships (bbc845bba). One room has Claude leading and Codex
+versions and models, with the briefs LetThemBuild ships (bench build 285389b11: LetThemBuild main bbc845bba plus the
+measurement hooks). One room has Claude leading and Codex
 reviewing; the other has Codex leading and Claude reviewing. LetThemBuild runs a round as the lead's turn and then
 the reviewer's; when the reviewer objects, the lead takes another round, and when the room is done the lead writes
 a closing summary. Most runs took two rounds.
@@ -222,14 +249,27 @@ The same for every setup, as pre-registered:
 - Every CLI's web search and fetch are off, and so are LetThemBuild's own web tools.
 
 Versions: Claude Code 2.1.311, Codex CLI 0.167.0, claude-opus-5-5 and gpt-6.1-sol. One Apple M5 Mac, a 40-minute
-limit per run; no run reached it. The CLI-alone runs and the pre-registered LetThemBuild build (8fa13171e) ran on
-14–15 November 2026; LetThemBuild · Claude as shipped on 14 November (a8cb60835); LetThemBuild · Codex as shipped on
-18 November (c5ae2f964), and the 25-issue test on 17–18 November with Codex CLI 0.169.0.
+limit per run; no run reached it. Dates are UTC. The CLI-alone runs and the pre-registered LetThemBuild build
+(8fa13171e) ran on 14–15 November 2026; LetThemBuild · Claude as shipped on 15 November (a8cb60835); the
+pre-registered Codex build run again (469c0b868) and LetThemBuild · Codex as shipped (7a23737ff) on 18 November;
+the 25-issue test on 18 November with Codex CLI 0.169.0 (cf4c803fd). Each `run.json` carries its build as
+`ltbBuild`. A bench build is a LetThemBuild commit plus the measurement hooks; LetThemBuild's source is not public,
+so these hashes identify a build without letting anyone else check it out.
+
+**One version freeze broke.** Claude Code updated itself from 2.1.311 to 2.1.325 partway through the second run of
+LetThemBuild · Claude as shipped: 37 of that run's 50 issues ran on 2.1.325 (`versions.claude` in each `run.json`
+of `letthembuild-claude-run2`). Every other Claude run, including both Claude Code runs it is compared with, was
+on 2.1.311; from the two-seat runs on, the Claude Code version is pinned and checked before each run. The first run, all on 2.1.311,
+gives the same result alone: 49.9% fewer tokens than Claude Code (range −54.1% to −45.2%), fewer on 50 of 50,
+against 49.7% with both runs. On the 37 issues the two runs differ by 0.3% in tokens, and on the 13 that stayed on
+2.1.311 by 1.7%. `versions` records every CLI installed on the Mac at the time of a run, used or not, so Codex
+runs also show a Claude Code version and Claude runs a Codex one.
 
 ### Contamination checks
 
 Every run carries a `contamination.json`: what reached it from outside the issue and its repository, what the
-isolation refused, and whether the model named the benchmark.
+isolation refused, and whether the model named the benchmark. Beside it is `network.log`, the proxy's own record
+of every host the run asked for and whether it was allowed or refused.
 
 - **Nothing outside the issue and its repository reached any of the 1,000 Claude and Codex runs**: the 700 one-seat
   held-out runs, the 200 two-seat runs and the 100 on the 25 other issues. No run is excluded.
@@ -298,7 +338,14 @@ Claude reviews), each with a
   and one reviewer each, in one round limit; larger rooms, other pairings and other limits are not measured. The
   Codex-led room's gain in issues solved is one result among several comparisons, on 50 issues.
 - **One machine, one week's models and CLIs.** Results move as they change; versions and dates are above.
-- **Gemini and Grok are not here yet.** They are pre-registered and will be reported whatever their result.
+- **The headline savings are after the fact.** The shipped briefs were chosen after the pre-registered results
+  were seen and measured on the same 50 issues. The pre-registered figures are 35% fewer tokens for Claude and no
+  saving for Codex.
+- **You can regrade these runs, not run them again.** The patches, transcripts, token counts and proxy logs are
+  here, and the grader is the official one. LetThemBuild itself is not open source and the seats' briefs are not
+  published, so the LetThemBuild runs cannot be reproduced by someone else.
+- **Gemini and Grok are not here yet.** They are pre-registered; their runs finished on 21 November 2026 and are
+  being graded, and they will be reported whatever their result.
 
 ---
 
