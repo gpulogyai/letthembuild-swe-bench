@@ -105,3 +105,14 @@ as "no detectable difference" unless the interval excludes zero. All four models
 - 2026-11-24, reporting: the README reports tokens and issues solved, the outcomes pre-registered above, and no
   longer gives cost; `verdict.mjs` and `rounds.mjs` no longer price tokens. The per-type token counts in each
   `run.json` (`tokens.bySource`) are unchanged. No run, patch, grade or token figure changed.
+- 2026-11-29, reporting: the README gives the pre-registered results first and labels the shipped briefs and the
+  two-seat rooms as after the fact. No figure changed.
+- 2026-11-29, disclosure: Claude Code updated itself from the frozen 2.1.311 to 2.1.325 during the second run of the
+  arm added on 2026-11-14 (`letthembuild-claude-run2`); 37 of its 50 issues ran on 2.1.325. No pre-registered run
+  was affected. The runs are kept as they are; the first run alone, all on 2.1.311, gives 49.9% fewer tokens than
+  Claude Code against 49.7% with both.
+- 2026-11-29, correction: the README named the product commits for LetThemBuild · Codex as shipped (c5ae2f964) and
+  the two-seat rooms (bbc845bba) where each `run.json` carries the bench build made from them (7a23737ff and
+  285389b11: that commit plus the measurement hooks). Both are now given.
+- 2026-11-29, data: each run's `network.log`, the proxy's record of the hosts it asked for, is published beside its
+  `contamination.json`.
