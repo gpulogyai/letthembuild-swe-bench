@@ -1,0 +1,163 @@
+diff --git a/CHANGES b/CHANGES
+index eadace6dc..4b41def8e 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -18,6 +18,8 @@ Features added
+ --------------
+ 
+ * #2076: autodoc: Allow overriding of exclude-members in skip-member function
++* #8035: autodoc: ``:private-members:`` can take an explicit list of member names
++  to be documented
+ * #2024: autosummary: Add :confval:`autosummary_filename_map` to avoid conflict
+   of filenames between two object with different case
+ * #7849: html: Add :confval:`html_codeblock_linenos_style` to change the style
+diff --git a/doc/usage/extensions/autodoc.rst b/doc/usage/extensions/autodoc.rst
+index 150b62c4d..71f49c240 100644
+--- a/doc/usage/extensions/autodoc.rst
++++ b/doc/usage/extensions/autodoc.rst
+@@ -136,9 +136,22 @@ inserting them into the page source under a suitable :rst:dir:`py:module`,
+            :undoc-members:
+ 
+    * "Private" members (that is, those named like ``_private`` or ``__private``)
+-     will be included if the ``private-members`` flag option is given.
++     will be included if the ``private-members`` flag option is given::
++
++        .. automodule:: noodle
++           :members:
++           :private-members:
++
++     It can also take an explicit list of member names to be documented as
++     arguments::
++
++        .. automodule:: noodle
++           :members:
++           :private-members: _spicy, _garlickly
+ 
+      .. versionadded:: 1.1
++     .. versionchanged:: 3.2
++        The option can now take arguments.
+ 
+    * autodoc considers a member private if its docstring contains
+      ``:meta private:`` in its :ref:`info-field-lists`.
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 8c3509c3b..92e2c2d6b 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -136,6 +136,39 @@ def merge_special_members_option(options: Dict) -> None:
+             options['members'] = options['special-members']
+ 
+ 
++def merge_members_option(options: Dict) -> None:
++    """Merge :private-members: and :special-members: into :members:.
++
++    Names given explicitly are appended to :members: so they are documented
++    even when :members: is not ``ALL``.  Giving either option with no
++    arguments (``ALL``) leaves :members: unchanged.
++    """
++    if options.get('members') is ALL:
++        # merging is not needed when members is ALL
++        return
++
++    merged = []  # type: List[str]
++    for key in ('private-members', 'special-members'):
++        value = options.get(key, None)
++        # ALL / True means "every member of that kind", not a name list.
++        # None and other false values mean the option was not given.
++        if not value or value is ALL or value is True:
++            continue
++        for member in value:
++            if member not in merged:
++                merged.append(member)
++
++    if not merged:
++        return
++
++    if options.get('members'):
++        for member in merged:
++            if member not in options['members']:
++                options['members'].append(member)
++    else:
++        options['members'] = merged
++
++
+ # Some useful event listener factories for autodoc-process-docstring.
+ 
+ def cut_lines(pre: int, post: int = 0, what: str = None) -> Callable:
+@@ -582,6 +615,19 @@ class Documenter:
+ 
+             return False
+ 
++        def include_private_member(name: str) -> bool:
++            """True if :private-members: selects *name*.
++
++            No argument (``ALL``) or the legacy boolean ``True`` selects every
++            private member.  A list selects only those names.
++            """
++            selected = self.options.private_members
++            if selected is ALL or selected is True:
++                return True
++            if isinstance(selected, (list, set, tuple)):
++                return name in selected
++            return False
++
+         ret = []
+ 
+         # search for members in source code too
+@@ -649,15 +695,20 @@ class Documenter:
+             elif (namespace, membername) in attr_docs:
+                 if want_all and isprivate:
+                     # ignore members whose name starts with _ by default
+-                    keep = self.options.private_members
++                    keep = include_private_member(membername)
+                 else:
+                     # keep documented attributes
+                     keep = True
+                 isattr = True
+             elif want_all and isprivate:
+                 # ignore members whose name starts with _ by default
+-                keep = self.options.private_members and \
+-                    (has_doc or self.options.undoc_members)
++                if has_doc or self.options.undoc_members:
++                    if is_filtered_inherited_member(membername):
++                        keep = False
++                    else:
++                        keep = include_private_member(membername)
++                else:
++                    keep = False
+             else:
+                 if self.options.members is ALL and is_filtered_inherited_member(membername):
+                     keep = False
+@@ -859,13 +910,13 @@ class ModuleDocumenter(Documenter):
+         'show-inheritance': bool_option, 'synopsis': identity,
+         'platform': identity, 'deprecated': bool_option,
+         'member-order': member_order_option, 'exclude-members': members_set_option,
+-        'private-members': bool_option, 'special-members': members_option,
++        'private-members': members_option, 'special-members': members_option,
+         'imported-members': bool_option, 'ignore-module-all': bool_option
+     }  # type: Dict[str, Callable]
+ 
+     def __init__(self, *args: Any) -> None:
+         super().__init__(*args)
+-        merge_special_members_option(self.options)
++        merge_members_option(self.options)
+         self.__all__ = None
+ 
+     @classmethod
+@@ -1279,7 +1330,7 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+         'noindex': bool_option, 'inherited-members': inherited_members_option,
+         'show-inheritance': bool_option, 'member-order': member_order_option,
+         'exclude-members': members_set_option,
+-        'private-members': bool_option, 'special-members': members_option,
++        'private-members': members_option, 'special-members': members_option,
+     }  # type: Dict[str, Callable]
+ 
+     _signature_class = None  # type: Any
+@@ -1287,7 +1338,7 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+ 
+     def __init__(self, *args: Any) -> None:
+         super().__init__(*args)
+-        merge_special_members_option(self.options)
++        merge_members_option(self.options)
+ 
+     @classmethod
+     def can_document_member(cls, member: Any, membername: str, isattr: bool, parent: Any

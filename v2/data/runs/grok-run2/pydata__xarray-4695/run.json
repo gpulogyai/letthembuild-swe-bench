@@ -1,0 +1,40 @@
+{
+  "setup": "grok-run2",
+  "instance_id": "pydata__xarray-4695",
+  "repo": "pydata/xarray",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-21T10:35:21.914Z",
+  "wallSeconds": 296,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "xarray/core/dataarray.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "uncached": 216629,
+        "cacheRead": 1043328,
+        "cacheWrite": 0,
+        "output": 13006,
+        "total": 1272963
+      }
+    },
+    "total": 1272963,
+    "calls": 30,
+    "costUsd": null,
+    "complete": true
+  }
+}

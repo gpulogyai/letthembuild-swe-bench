@@ -1,0 +1,63 @@
+diff --git a/CHANGES b/CHANGES
+index 7037723fe..bf3c4162f 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -72,6 +72,8 @@ Bugs fixed
+   bulding texinfo document
+ * #10000: LaTeX: glossary terms with common definition are rendered with
+   too much vertical whitespace
++* #10323: ``:prepend:`` and ``:append:`` options of :rst:dir:`literalinclude`
++  directive do not work with ``:dedent:`` option
+ 
+ Testing
+ --------
+diff --git a/doc/usage/restructuredtext/directives.rst b/doc/usage/restructuredtext/directives.rst
+index d1877bca0..788bad328 100644
+--- a/doc/usage/restructuredtext/directives.rst
++++ b/doc/usage/restructuredtext/directives.rst
+@@ -731,6 +731,12 @@ __ https://pygments.org/docs/lexers
+    ``prepend`` and ``append`` option, respectively.  This is useful e.g. for
+    highlighting PHP code that doesn't include the ``<?php``/``?>`` markers.
+ 
++   ``dedent`` is applied to the included lines only, before ``prepend`` and
++   ``append``, so the added lines are not dedented and do not raise the
++   "non-whitespace stripped by dedent" warning.  The reST parser removes
++   leading spaces from option values, so line an added line up with an
++   indented snippet by dedenting the snippet rather than padding the option.
++
+    If you want to show the diff of the code, you can specify the old file by
+    giving a ``diff`` option::
+ 
+@@ -769,6 +775,9 @@ __ https://pygments.org/docs/lexers
+    .. versionchanged:: 3.5
+       Support automatic dedent.
+ 
++   .. versionchanged:: 5.0
++      ``dedent`` is applied before ``prepend`` and ``append``.
++
+ .. _glossary-directive:
+ 
+ Glossary
+diff --git a/sphinx/directives/code.py b/sphinx/directives/code.py
+index dc44ed314..3225774af 100644
+--- a/sphinx/directives/code.py
++++ b/sphinx/directives/code.py
+@@ -220,13 +220,16 @@ class LiteralIncludeReader:
+         if 'diff' in self.options:
+             lines = self.show_diff()
+         else:
++            # Dedent the included lines before prepend/append. Those added
++            # lines keep their own indentation, and dedent does not strip
++            # non-whitespace from them.
+             filters = [self.pyobject_filter,
+                        self.start_filter,
+                        self.end_filter,
+                        self.lines_filter,
++                       self.dedent_filter,
+                        self.prepend_filter,
+-                       self.append_filter,
+-                       self.dedent_filter]
++                       self.append_filter]
+             lines = self.read_file(self.filename, location=location)
+             for func in filters:
+                 lines = func(lines, location=location)

@@ -1,0 +1,16 @@
+diff --git a/sphinx/builders/html/transforms.py b/sphinx/builders/html/transforms.py
+index c91da57e9..f7a26fd6c 100644
+--- a/sphinx/builders/html/transforms.py
++++ b/sphinx/builders/html/transforms.py
+@@ -37,7 +37,10 @@ class KeyboardTransform(SphinxPostTransform):
+     """
+     default_priority = 400
+     builders = ('html',)
+-    pattern = re.compile(r'(-|\+|\^|\s+)')
++    # A "-", "+", "^" or run of whitespace is a separator only when a
++    # character sits on both sides. Otherwise it is part of a keystroke
++    # (for example "-", "+", or the "+" in "Shift-+").
++    pattern = re.compile(r'(?<=.)(-|\+|\^|\s+)(?=.)')
+ 
+     def run(self, **kwargs: Any) -> None:
+         matcher = NodeMatcher(nodes.literal, classes=["kbd"])

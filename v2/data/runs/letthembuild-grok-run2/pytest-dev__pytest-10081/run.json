@@ -1,0 +1,43 @@
+{
+  "setup": "letthembuild-grok-run2",
+  "instance_id": "pytest-dev__pytest-10081",
+  "repo": "pytest-dev/pytest",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-21T00:55:42.168Z",
+  "wallSeconds": 703,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "changelog/10081.bugfix.rst",
+    "src/_pytest/unittest.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "ltbBuild": "8fa13171e684df4e3aacb043b1917f5e3a4d3302",
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "turns": 1,
+        "uncached": 171051,
+        "cacheRead": 2587776,
+        "cacheWrite": 0,
+        "output": 40369,
+        "total": 2799196
+      }
+    },
+    "total": 2799196,
+    "calls": null,
+    "costUsd": null,
+    "complete": true
+  }
+}

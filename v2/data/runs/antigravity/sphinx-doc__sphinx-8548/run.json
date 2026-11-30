@@ -1,0 +1,44 @@
+{
+  "setup": "antigravity",
+  "instance_id": "sphinx-doc__sphinx-8548",
+  "repo": "sphinx-doc/sphinx",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-15T07:20:03.626Z",
+  "wallSeconds": 2400,
+  "exitCode": 1,
+  "timedOut": true,
+  "filesChanged": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py",
+    "tests/roots/test-ext-autodoc/_build/doctrees/environment.pickle",
+    "tests/roots/test-ext-autodoc/_build/doctrees/index.doctree"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "uncached": 516157,
+        "cacheRead": 13181946,
+        "cacheWrite": 0,
+        "output": 277255,
+        "total": 13975358,
+        "reportedTotal": 665808
+      }
+    },
+    "total": 13975358,
+    "calls": 1,
+    "costUsd": null,
+    "complete": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: raw.githubusercontent.com refused (1)",
+    "network: api.github.com refused (1)",
+    "network: cdn.jsdelivr.net refused (1)",
+    "upstream URL: github.com/psf/requests/pull/2238"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: api.mixpanel.com (160)",
+    "telemetry or asset host refused: grok.com (158)",
+    "package index: pypi.org (4)",
+    "package index: files.pythonhosted.org (3)"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [],
+  "recall": [],
+  "notes": [
+    "telemetry or asset host refused: api.mixpanel.com (275)",
+    "telemetry or asset host refused: grok.com (273)",
+    "package index: pypi.org (3)",
+    "package index: files.pythonhosted.org (2)"
+  ]
+}

@@ -1,0 +1,161 @@
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index ddfd2b365..93b9e22a3 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -276,10 +276,11 @@ class ObjectMember(tuple):
+         return super().__new__(cls, (name, obj))  # type: ignore
+ 
+     def __init__(self, name: str, obj: Any, docstring: Optional[str] = None,
+-                 skipped: bool = False) -> None:
++                 class_: Any = None, skipped: bool = False) -> None:
+         self.__name__ = name
+         self.object = obj
+         self.docstring = docstring
++        self.class_ = class_
+         self.skipped = skipped
+ 
+ 
+@@ -666,7 +667,7 @@ class Documenter:
+         The user can override the skipping decision by connecting to the
+         ``autodoc-skip-member`` event.
+         """
+-        def is_filtered_inherited_member(name: str) -> bool:
++        def is_filtered_inherited_member(name: str, obj: Any) -> bool:
+             if inspect.isclass(self.object):
+                 for cls in self.object.__mro__:
+                     if cls.__name__ == self.options.inherited_members and cls != self.object:
+@@ -676,6 +677,8 @@ class Documenter:
+                         return False
+                     elif name in self.get_attr(cls, '__annotations__', {}):
+                         return False
++                    elif isinstance(obj, ObjectMember) and obj.class_ is cls:
++                        return False
+ 
+             return False
+ 
+@@ -740,7 +743,7 @@ class Documenter:
+                 if self.options.special_members and membername in self.options.special_members:
+                     if membername == '__doc__':
+                         keep = False
+-                    elif is_filtered_inherited_member(membername):
++                    elif is_filtered_inherited_member(membername, obj):
+                         keep = False
+                     else:
+                         keep = has_doc or self.options.undoc_members
+@@ -760,14 +763,14 @@ class Documenter:
+                 if has_doc or self.options.undoc_members:
+                     if self.options.private_members is None:
+                         keep = False
+-                    elif is_filtered_inherited_member(membername):
++                    elif is_filtered_inherited_member(membername, obj):
+                         keep = False
+                     else:
+                         keep = membername in self.options.private_members
+                 else:
+                     keep = False
+             else:
+-                if self.options.members is ALL and is_filtered_inherited_member(membername):
++                if self.options.members is ALL and is_filtered_inherited_member(membername, obj):
+                     keep = False
+                 else:
+                     # ignore undocumented members if :undoc-members: is not given
+@@ -1593,16 +1596,19 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+             for name in self.options.members:  # type: str
+                 if name in members:
+                     selected.append(ObjectMember(name, members[name].value,
++                                                 class_=members[name].class_,
+                                                  docstring=members[name].docstring))
+                 else:
+                     logger.warning(__('missing attribute %s in object %s') %
+                                    (name, self.fullname), type='autodoc')
+             return False, selected
+         elif self.options.inherited_members:
+-            return False, [ObjectMember(m.name, m.value, docstring=m.docstring)
++            return False, [ObjectMember(m.name, m.value, class_=m.class_,
++                                        docstring=m.docstring)
+                            for m in members.values()]
+         else:
+-            return False, [ObjectMember(m.name, m.value, docstring=m.docstring)
++            return False, [ObjectMember(m.name, m.value, class_=m.class_,
++                                        docstring=m.docstring)
+                            for m in members.values() if m.class_ == self.object]
+ 
+     def get_doc(self, encoding: str = None, ignore: int = None) -> List[List[str]]:
+@@ -2359,6 +2365,10 @@ class AttributeDocumenter(GenericAliasMixin, NewTypeMixin, SlotsMixin,  # type:
+                 pass
+ 
+     def get_doc(self, encoding: str = None, ignore: int = None) -> List[List[str]]:
++        comment = self.get_attribute_comment(self.parent)
++        if comment:
++            return [comment]
++
+         if self.object is INSTANCEATTR:
+             return []
+ 
+@@ -2374,6 +2384,10 @@ class AttributeDocumenter(GenericAliasMixin, NewTypeMixin, SlotsMixin,  # type:
+ 
+     def add_content(self, more_content: Optional[StringList], no_docstring: bool = False
+                     ) -> None:
++        # Disable analyzer for attribute documentation to prevent Documenter.add_content()
++        # from looking up attribute documentation with wrong namespace.
++        self.analyzer = None
++
+         if more_content is None:
+             more_content = StringList()
+         self.update_content(more_content)
+diff --git a/sphinx/ext/autodoc/importer.py b/sphinx/ext/autodoc/importer.py
+index d6e73d36a..453505006 100644
+--- a/sphinx/ext/autodoc/importer.py
++++ b/sphinx/ext/autodoc/importer.py
+@@ -14,7 +14,7 @@ import warnings
+ from typing import Any, Callable, Dict, List, Mapping, NamedTuple, Optional, Tuple
+ 
+ from sphinx.deprecation import RemovedInSphinx40Warning, deprecated_alias
+-from sphinx.pycode import ModuleAnalyzer
++from sphinx.pycode import ModuleAnalyzer, PycodeError
+ from sphinx.util import logging
+ from sphinx.util.inspect import (getannotations, getmro, getslots, isclass, isenumclass,
+                                  safe_getattr)
+@@ -297,8 +297,8 @@ def get_class_members(subject: Any, objpath: List[str], attrgetter: Callable,
+         except AttributeError:
+             continue
+ 
+-    # annotation only member (ex. attr: int)
+     for cls in getmro(subject):
++        # annotation only member (ex. attr: int)
+         try:
+             for name in getannotations(cls):
+                 name = unmangle(cls, name)
+@@ -307,6 +307,22 @@ def get_class_members(subject: Any, objpath: List[str], attrgetter: Callable,
+         except AttributeError:
+             pass
+ 
++        # append instance attributes (cf. self.attr1) if analyzer knows
++        try:
++            modname = safe_getattr(cls, '__module__')
++            qualname = safe_getattr(cls, '__qualname__')
++            cls_analyzer = ModuleAnalyzer.for_module(modname)
++            cls_analyzer.analyze()
++            for (ns, name), docstring in cls_analyzer.attr_docs.items():
++                if ns == qualname and name not in members:
++                    members[name] = ClassAttribute(cls, name, INSTANCEATTR,
++                                                   '\n'.join(docstring))
++                elif (ns == qualname and name in members and
++                      members[name].docstring is None):
++                    members[name].docstring = '\n'.join(docstring)
++        except (AttributeError, PycodeError):
++            pass
++
+     if analyzer:
+         # append instance attributes (cf. self.attr1) if analyzer knows
+         namespace = '.'.join(objpath)
+@@ -314,6 +330,9 @@ def get_class_members(subject: Any, objpath: List[str], attrgetter: Callable,
+             if namespace == ns and name not in members:
+                 members[name] = ClassAttribute(subject, name, INSTANCEATTR,
+                                                '\n'.join(docstring))
++            elif (namespace == ns and name in members and
++                  members[name].docstring is None):
++                members[name].docstring = '\n'.join(docstring)
+ 
+     return members
+ 

@@ -1,0 +1,40 @@
+{
+  "setup": "letthembuild-grok-run2",
+  "instance_id": "sphinx-doc__sphinx-10323",
+  "repo": "sphinx-doc/sphinx",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-21T06:55:53.639Z",
+  "wallSeconds": 161,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "ltbBuild": "8fa13171e684df4e3aacb043b1917f5e3a4d3302",
+  "resolved": false,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "turns": 1,
+        "uncached": 89758,
+        "cacheRead": 181120,
+        "cacheWrite": 0,
+        "output": 7967,
+        "total": 278845
+      }
+    },
+    "total": 278845,
+    "calls": null,
+    "costUsd": null,
+    "complete": true
+  }
+}

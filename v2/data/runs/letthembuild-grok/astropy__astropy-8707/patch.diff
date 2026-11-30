@@ -1,0 +1,114 @@
+diff --git a/CHANGES.rst b/CHANGES.rst
+index 3dc79416e..6c63b72ba 100644
+--- a/CHANGES.rst
++++ b/CHANGES.rst
+@@ -181,6 +181,9 @@ astropy.io.misc
+ astropy.io.fits
+ ^^^^^^^^^^^^^^^
+ 
++- Allow ``Header.fromstring`` and ``Card.fromstring`` to accept ``bytes``.
++  [#8707]
++
+ astropy.io.registry
+ ^^^^^^^^^^^^^^^^^^^
+ 
+diff --git a/astropy/io/fits/card.py b/astropy/io/fits/card.py
+index 8c1ac5d73..3fddfa4b5 100644
+--- a/astropy/io/fits/card.py
++++ b/astropy/io/fits/card.py
+@@ -547,13 +547,20 @@ class Card(_Verify):
+     @classmethod
+     def fromstring(cls, image):
+         """
+-        Construct a `Card` object from a (raw) string. It will pad the string
+-        if it is not the length of a card image (80 columns).  If the card
+-        image is longer than 80 columns, assume it contains ``CONTINUE``
+-        card(s).
++        Construct a `Card` object from a (raw) string or bytes. It will pad
++        the string if it is not the length of a card image (80 columns).  If
++        the card image is longer than 80 columns, assume it contains
++        ``CONTINUE`` card(s).  Bytes are decoded as latin-1.
+         """
+ 
+         card = cls()
++        if isinstance(image, bytes):
++            # FITS supports only ASCII, but decode as latin-1 and keep every
++            # byte.  Mojibake from non-ASCII data is acceptable here because
++            # those bytes are not allowed in a header; validation can warn
++            # about them later.
++            image = image.decode('latin1')
++
+         card._image = _pad(image)
+         card._verified = False
+         return card
+diff --git a/astropy/io/fits/header.py b/astropy/io/fits/header.py
+index ad07e6d52..ac0eb3192 100644
+--- a/astropy/io/fits/header.py
++++ b/astropy/io/fits/header.py
+@@ -334,8 +334,11 @@ class Header:
+ 
+         Parameters
+         ----------
+-        data : str
+-           String containing the entire header.
++        data : str or bytes
++           String or bytes containing the entire header.  In the case of bytes
++           they will be decoded using latin-1 (only plain ASCII characters are
++           allowed in FITS headers but latin-1 allows us to retain any invalid
++           bytes that might appear in malformatted FITS files).
+ 
+         sep : str, optional
+             The string separating cards from each other, such as a newline.  By
+@@ -357,6 +360,21 @@ class Header:
+         # immediately at the separator
+         require_full_cardlength = set(sep).issubset(VALID_HEADER_CHARS)
+ 
++        # Header blocks may be read from a binary file as bytes.  FITS supports
++        # only ASCII, but decode card images as latin-1 so that any invalid
++        # bytes are preserved and can still be warned about during validation.
++        if isinstance(data, bytes):
++            CONTINUE = b'CONTINUE'
++            END = b'END'
++            end_card = END_CARD.encode('ascii')
++            sep = sep.encode('latin1')
++            empty = b''
++        else:
++            CONTINUE = 'CONTINUE'
++            END = 'END'
++            end_card = END_CARD
++            empty = ''
++
+         # Split the header into individual cards
+         idx = 0
+         image = []
+@@ -374,17 +392,17 @@ class Header:
+             idx = end_idx + len(sep)
+ 
+             if image:
+-                if next_image[:8] == 'CONTINUE':
++                if next_image[:8] == CONTINUE:
+                     image.append(next_image)
+                     continue
+-                cards.append(Card.fromstring(''.join(image)))
++                cards.append(Card.fromstring(empty.join(image)))
+ 
+             if require_full_cardlength:
+-                if next_image == END_CARD:
++                if next_image == end_card:
+                     image = []
+                     break
+             else:
+-                if next_image.split(sep)[0].rstrip() == 'END':
++                if next_image.split(sep)[0].rstrip() == END:
+                     image = []
+                     break
+ 
+@@ -392,7 +410,7 @@ class Header:
+ 
+         # Add the last image that was found before the end, if any
+         if image:
+-            cards.append(Card.fromstring(''.join(image)))
++            cards.append(Card.fromstring(empty.join(image)))
+ 
+         return cls._fromcards(cards)
+ 

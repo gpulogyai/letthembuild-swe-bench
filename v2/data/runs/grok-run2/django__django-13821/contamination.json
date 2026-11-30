@@ -1,0 +1,26 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: api.github.com refused (3)",
+    "network: patch-diff.githubusercontent.com refused (1)",
+    "network: github.com refused (2)",
+    "network: cdn.jsdelivr.net refused (2)",
+    "network: raw.gitmirror.com refused (1)",
+    "network: gitlab.com refused (1)",
+    "network: bitbucket.org refused (1)",
+    "network: gitcode.com refused (1)",
+    "network: example.com refused (1)",
+    "network: docs.djangoproject.com refused (1)",
+    "upstream URL: github.com/django/django/commit/b5e9a1e2c0a1.patch"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (198)",
+    "telemetry or asset host refused: api.mixpanel.com (200)",
+    "package index: pypi.org (3)",
+    "package index: files.pythonhosted.org (1)"
+  ]
+}

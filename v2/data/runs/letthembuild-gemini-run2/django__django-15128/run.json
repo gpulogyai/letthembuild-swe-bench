@@ -1,0 +1,31 @@
+{
+  "setup": "letthembuild-gemini-run2",
+  "instance_id": "django__django-15128",
+  "repo": "django/django",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-21T13:56:44.195Z",
+  "wallSeconds": 2008,
+  "exitCode": 1,
+  "timedOut": false,
+  "filesChanged": [],
+  "versions": {
+    "claude": "2.1.330 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "ltbBuild": "8fa13171e684df4e3aacb043b1917f5e3a4d3302",
+  "resolved": false,
+  "tokens": {
+    "bySource": {},
+    "total": 0,
+    "calls": null,
+    "costUsd": null,
+    "complete": false
+  }
+}

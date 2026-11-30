@@ -1,0 +1,83 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index e3b14a41a0..92a306d7db 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -398,6 +398,10 @@ class ModelState:
+     # explicit (non-auto) PKs. This impacts validation only; it has no effect
+     # on the actual save.
+     adding = True
++    # True when the caller supplied a primary key, rather than the field
++    # default filling it in. save() must try UPDATE in that case so an existing
++    # row is not inserted again.
++    pk_explicit = False
+     fields_cache = ModelStateFieldsCacheDescriptor()
+ 
+ 
+@@ -433,6 +437,8 @@ class Model(metaclass=ModelBase):
+                 if val is _DEFERRED:
+                     continue
+                 _setattr(self, field.attname, val)
++                if field.primary_key and val is not None:
++                    self._state.pk_explicit = True
+         else:
+             # Slower, kwargs-ready version.
+             fields_iter = iter(opts.fields)
+@@ -440,6 +446,8 @@ class Model(metaclass=ModelBase):
+                 if val is _DEFERRED:
+                     continue
+                 _setattr(self, field.attname, val)
++                if field.primary_key and val is not None:
++                    self._state.pk_explicit = True
+                 kwargs.pop(field.name, None)
+ 
+         # Now we're left with the unprocessed fields that *must* come from
+@@ -456,15 +464,21 @@ class Model(metaclass=ModelBase):
+                         # Assume object instance was passed in.
+                         rel_obj = kwargs.pop(field.name)
+                         is_related_object = True
++                        if field.primary_key and rel_obj is not None and rel_obj is not _DEFERRED:
++                            self._state.pk_explicit = True
+                     except KeyError:
+                         try:
+                             # Object instance wasn't passed in -- must be an ID.
+                             val = kwargs.pop(field.attname)
++                            if field.primary_key and val is not None and val is not _DEFERRED:
++                                self._state.pk_explicit = True
+                         except KeyError:
+                             val = field.get_default()
+                 else:
+                     try:
+                         val = kwargs.pop(field.attname)
++                        if field.primary_key and val is not None and val is not _DEFERRED:
++                            self._state.pk_explicit = True
+                     except KeyError:
+                         # This is done with an exception rather than the
+                         # default argument on pop because we don't want
+@@ -569,6 +583,11 @@ class Model(metaclass=ModelBase):
+         return getattr(self, meta.pk.attname)
+ 
+     def _set_pk_val(self, value):
++        # Assigning None clears an explicit pk so a default can be generated.
++        # _state may not exist yet if a subclass assigns pk before Model.__init__.
++        state = getattr(self, '_state', None)
++        if state is not None:
++            state.pk_explicit = value is not None
+         return setattr(self, self._meta.pk.attname, value)
+ 
+     pk = property(_get_pk_val, _set_pk_val)
+@@ -847,10 +866,14 @@ class Model(metaclass=ModelBase):
+         if not pk_set and (force_update or update_fields):
+             raise ValueError("Cannot force an update in save() with no primary key.")
+         updated = False
+-        # Skip an UPDATE when adding an instance and primary key has a default.
++        # Skip an UPDATE when adding an instance whose primary key was filled
++        # from a default. An explicit pk, or a raw save (fixtures), may refer
++        # to an existing row and must try UPDATE first.
+         if (
++            not raw and
+             not force_insert and
+             self._state.adding and
++            not self._state.pk_explicit and
+             self._meta.pk.default and
+             self._meta.pk.default is not NOT_PROVIDED
+         ):
