@@ -1,0 +1,40 @@
+{
+  "setup": "grok",
+  "instance_id": "scikit-learn__scikit-learn-14141",
+  "repo": "scikit-learn/scikit-learn",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-15T05:37:37.837Z",
+  "wallSeconds": 153,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "sklearn/utils/_show_versions.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "uncached": 41103,
+        "cacheRead": 379008,
+        "cacheWrite": 0,
+        "output": 8111,
+        "total": 428222
+      }
+    },
+    "total": 428222,
+    "calls": 16,
+    "costUsd": null,
+    "complete": true
+  }
+}

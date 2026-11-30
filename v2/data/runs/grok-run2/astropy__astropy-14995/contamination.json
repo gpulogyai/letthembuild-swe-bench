@@ -1,0 +1,17 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: raw.githubusercontent.com refused (2)",
+    "network: api.github.com refused (2)"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (269)",
+    "telemetry or asset host refused: api.mixpanel.com (271)",
+    "package index: files.pythonhosted.org (9)",
+    "package index: pypi.org (7)"
+  ]
+}

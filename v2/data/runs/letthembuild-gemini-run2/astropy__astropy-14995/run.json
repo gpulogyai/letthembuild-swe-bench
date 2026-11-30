@@ -1,0 +1,42 @@
+{
+  "setup": "letthembuild-gemini-run2",
+  "instance_id": "astropy__astropy-14995",
+  "repo": "astropy/astropy",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-15T18:07:10.498Z",
+  "wallSeconds": 156,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "astropy/nddata/mixins/ndarithmetic.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "ltbBuild": "8fa13171e684df4e3aacb043b1917f5e3a4d3302",
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "turns": 1,
+        "uncached": 33414,
+        "cacheRead": 127998,
+        "cacheWrite": 0,
+        "output": 6722,
+        "total": 168134
+      }
+    },
+    "total": 168134,
+    "calls": null,
+    "costUsd": null,
+    "complete": true
+  }
+}

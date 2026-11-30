@@ -1,0 +1,12 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (122)",
+    "telemetry or asset host refused: api.mixpanel.com (124)"
+  ]
+}

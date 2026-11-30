@@ -1,0 +1,75 @@
+diff --git a/sympy/core/power.py b/sympy/core/power.py
+index 02ec6480c..da9fa3a6e 100644
+--- a/sympy/core/power.py
++++ b/sympy/core/power.py
+@@ -822,6 +822,20 @@ def _eval_expand_power_exp(self, **hints):
+             return Mul(*expr)
+         return self.func(b, e)
+ 
++    def _eval_expand_tensorproduct(self, **hints):
++        """Evaluate positive integer powers of a tensor product.
++
++        ``(A x B)**n`` becomes ``(A**n) x (B**n)``. Only quantum tensor
++        products are handled here; other powers are left unchanged.
++        """
++        base = self.base
++        cls = type(base)
++        if (cls.__name__ != 'TensorProduct' or
++                cls.__module__ != 'sympy.physics.quantum.tensorproduct'):
++            return self
++        from sympy.physics.quantum.tensorproduct import tensor_product_simp
++        return tensor_product_simp(self, **hints)
++
+     def _eval_expand_power_base(self, **hints):
+         """(a*b)**n -> a**n * b**n"""
+         force = hints.get('force', False)
+diff --git a/sympy/physics/quantum/tensorproduct.py b/sympy/physics/quantum/tensorproduct.py
+index 9dd10d219..0f2bc5e5a 100644
+--- a/sympy/physics/quantum/tensorproduct.py
++++ b/sympy/physics/quantum/tensorproduct.py
+@@ -350,8 +350,10 @@ def tensor_product_simp(e, **hints):
+ 
+     In general this will try to pull expressions inside of ``TensorProducts``.
+     It currently only works for relatively simple cases where the products have
+-    only scalars, raw ``TensorProducts``, not ``Add``, ``Pow``, ``Commutators``
+-    of ``TensorProducts``. It is best to see what it does by showing examples.
++    only scalars, raw ``TensorProducts``, not ``Add`` or ``Commutators`` of
++    ``TensorProducts``. Positive integer powers of a ``TensorProduct`` are
++    evaluated on each factor. It is best to see what it does by showing
++    examples.
+ 
+     Examples
+     ========
+@@ -378,12 +380,31 @@ def tensor_product_simp(e, **hints):
+     >>> tensor_product_simp(e**2)
+     (A*C)x(B*D)**2
+ 
++    A power of a single tensor product is evaluated factor by factor. Pauli
++    matrices square to one:
++
++    >>> tensor_product_simp(TensorProduct(A, B)**2)
++    (A**2)x(B**2)
++    >>> from sympy.physics.paulialgebra import Pauli
++    >>> tensor_product_simp(TensorProduct(1, Pauli(3))**2)
++    1x1
++
+     """
+     if isinstance(e, Add):
+         return Add(*[tensor_product_simp(arg) for arg in e.args])
+     elif isinstance(e, Pow):
+-        return tensor_product_simp(e.base) ** e.exp
++        if (isinstance(e.base, TensorProduct) and e.exp.is_Integer and
++                e.exp.is_positive):
++            # (A x B)**n = (A**n) x (B**n). Factor powers such as
++            # Pauli(3)**2 == 1 are evaluated in the process.
++            return TensorProduct(*[arg**e.exp for arg in e.base.args])
++        return tensor_product_simp(e.base)**e.exp
+     elif isinstance(e, Mul):
++        # Powers of tensor products are often multiplied by scalars or other
++        # factors; simplify those before combining raw tensor products.
++        if any(isinstance(arg, (Add, Pow, Commutator, AntiCommutator))
++               for arg in e.args):
++            e = Mul(*[tensor_product_simp(arg) for arg in e.args])
+         return tensor_product_simp_Mul(e)
+     elif isinstance(e, Commutator):
+         return Commutator(*[tensor_product_simp(arg) for arg in e.args])

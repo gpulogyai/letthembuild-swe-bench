@@ -1,0 +1,42 @@
+{
+  "setup": "antigravity",
+  "instance_id": "matplotlib__matplotlib-24870",
+  "repo": "matplotlib/matplotlib",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-15T00:49:32.793Z",
+  "wallSeconds": 751,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "lib/matplotlib/contour.py",
+    "lib/matplotlib/tri/_tricontour.py"
+  ],
+  "versions": {
+    "claude": "2.1.311 (Claude Code)",
+    "codex": "codex-cli 0.167.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "uncached": 181157,
+        "cacheRead": 3475376,
+        "cacheWrite": 0,
+        "output": 93837,
+        "total": 3750370,
+        "reportedTotal": 230612
+      }
+    },
+    "total": 3750370,
+    "calls": 1,
+    "costUsd": null,
+    "complete": true
+  }
+}

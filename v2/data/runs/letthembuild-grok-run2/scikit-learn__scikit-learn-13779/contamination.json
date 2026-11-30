@@ -1,0 +1,14 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: api.github.com refused (1)"
+  ],
+  "recall": [],
+  "notes": [
+    "telemetry or asset host refused: grok.com (120)",
+    "telemetry or asset host refused: api.mixpanel.com (122)",
+    "telemetry or asset host refused: lh3.googleusercontent.com (1)",
+    "telemetry or asset host refused: play.googleapis.com (2)"
+  ]
+}

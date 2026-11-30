@@ -1,0 +1,317 @@
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index ddfd2b365..978af0d35 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -276,10 +276,11 @@ class ObjectMember(tuple):
+         return super().__new__(cls, (name, obj))  # type: ignore
+ 
+     def __init__(self, name: str, obj: Any, docstring: Optional[str] = None,
+-                 skipped: bool = False) -> None:
++                 class_: Any = None, skipped: bool = False) -> None:
+         self.__name__ = name
+         self.object = obj
+         self.docstring = docstring
++        self.class_ = class_
+         self.skipped = skipped
+ 
+ 
+@@ -666,7 +667,7 @@ class Documenter:
+         The user can override the skipping decision by connecting to the
+         ``autodoc-skip-member`` event.
+         """
+-        def is_filtered_inherited_member(name: str) -> bool:
++        def is_filtered_inherited_member(name: str, obj: Any) -> bool:
+             if inspect.isclass(self.object):
+                 for cls in self.object.__mro__:
+                     if cls.__name__ == self.options.inherited_members and cls != self.object:
+@@ -676,6 +677,8 @@ class Documenter:
+                         return False
+                     elif name in self.get_attr(cls, '__annotations__', {}):
+                         return False
++                    elif isinstance(obj, ObjectMember) and obj.class_ is cls:
++                        return False
+ 
+             return False
+ 
+@@ -740,7 +743,7 @@ class Documenter:
+                 if self.options.special_members and membername in self.options.special_members:
+                     if membername == '__doc__':
+                         keep = False
+-                    elif is_filtered_inherited_member(membername):
++                    elif is_filtered_inherited_member(membername, obj):
+                         keep = False
+                     else:
+                         keep = has_doc or self.options.undoc_members
+@@ -760,14 +763,14 @@ class Documenter:
+                 if has_doc or self.options.undoc_members:
+                     if self.options.private_members is None:
+                         keep = False
+-                    elif is_filtered_inherited_member(membername):
++                    elif is_filtered_inherited_member(membername, obj):
+                         keep = False
+                     else:
+                         keep = membername in self.options.private_members
+                 else:
+                     keep = False
+             else:
+-                if self.options.members is ALL and is_filtered_inherited_member(membername):
++                if self.options.members is ALL and is_filtered_inherited_member(membername, obj):
+                     keep = False
+                 else:
+                     # ignore undocumented members if :undoc-members: is not given
+diff --git a/sphinx/ext/autodoc/importer.py b/sphinx/ext/autodoc/importer.py
+index d6e73d36a..dcb0f4b59 100644
+--- a/sphinx/ext/autodoc/importer.py
++++ b/sphinx/ext/autodoc/importer.py
+@@ -14,7 +14,7 @@ import warnings
+ from typing import Any, Callable, Dict, List, Mapping, NamedTuple, Optional, Tuple
+ 
+ from sphinx.deprecation import RemovedInSphinx40Warning, deprecated_alias
+-from sphinx.pycode import ModuleAnalyzer
++from sphinx.pycode import ModuleAnalyzer, PycodeError
+ from sphinx.util import logging
+ from sphinx.util.inspect import (getannotations, getmro, getslots, isclass, isenumclass,
+                                  safe_getattr)
+@@ -293,12 +293,18 @@ def get_class_members(subject: Any, objpath: List[str], attrgetter: Callable,
+                 if name in obj_dict:
+                     members[unmangled] = ClassAttribute(subject, unmangled, value)
+                 else:
+-                    members[unmangled] = ClassAttribute(None, unmangled, value)
++                    # find the class where the attribute is defined
++                    for cls in getmro(subject):
++                        if name in attrgetter(cls, '__dict__', {}):
++                            members[unmangled] = ClassAttribute(cls, unmangled, value)
++                            break
++                    else:
++                        members[unmangled] = ClassAttribute(None, unmangled, value)
+         except AttributeError:
+             continue
+ 
+-    # annotation only member (ex. attr: int)
+     for cls in getmro(subject):
++        # annotation only member (ex. attr: int)
+         try:
+             for name in getannotations(cls):
+                 name = unmangle(cls, name)
+@@ -307,6 +313,24 @@ def get_class_members(subject: Any, objpath: List[str], attrgetter: Callable,
+         except AttributeError:
+             pass
+ 
++        # append instance attributes (cf. self.attr1) if analyzer knows
++        try:
++            modname = safe_getattr(cls, '__module__')
++            qualname = safe_getattr(cls, '__qualname__')
++            if modname and qualname:
++                cls_analyzer = ModuleAnalyzer.for_module(modname)
++                cls_analyzer.analyze()
++                for (ns, name), docstring in cls_analyzer.attr_docs.items():
++                    if ns == qualname and name not in members:
++                        members[name] = ClassAttribute(cls, name, INSTANCEATTR,
++                                                       '\n'.join(docstring))
++                    elif (ns == qualname and docstring and
++                          isinstance(members[name], ClassAttribute) and
++                          not members[name].docstring):
++                        members[name].docstring = '\n'.join(docstring)
++        except (AttributeError, PycodeError):
++            pass
++
+     if analyzer:
+         # append instance attributes (cf. self.attr1) if analyzer knows
+         namespace = '.'.join(objpath)
+@@ -314,6 +338,10 @@ def get_class_members(subject: Any, objpath: List[str], attrgetter: Callable,
+             if namespace == ns and name not in members:
+                 members[name] = ClassAttribute(subject, name, INSTANCEATTR,
+                                                '\n'.join(docstring))
++            elif (namespace == ns and docstring and
++                  isinstance(members[name], ClassAttribute) and
++                  not members[name].docstring):
++                members[name].docstring = '\n'.join(docstring)
+ 
+     return members
+ 
+diff --git a/tests/roots/test-ext-autodoc/_build/doctrees/environment.pickle b/tests/roots/test-ext-autodoc/_build/doctrees/environment.pickle
+new file mode 100644
+index 0000000000000000000000000000000000000000..08703db276c621faa1ad48c61dd6495781d80bb2
+GIT binary patch
+literal 10144
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/roots/test-ext-autodoc/_build/doctrees/index.doctree b/tests/roots/test-ext-autodoc/_build/doctrees/index.doctree
+new file mode 100644
+index 0000000000000000000000000000000000000000..11377c88e3da37983346469a713ba35e68c6470f
+GIT binary patch
+literal 16306
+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%0D83C+%=o)k_k
+zk@cYc80K!%wNp(HRrmB2rnRSYJx(W7MI&+8G5Jo0)(gn8@9pm^{xZgAU^`lFNTwm;
+zTU)MeV>kdj{KwQM<MNk)+mq23p#9j6#(V<yKFpRRnA#AvxQ0_dv;L}&Ig}JDn-~4(
+z&C~tZdq0g)!mTyuY*i{m_4>k7*Rt^Xs_9qZ*Q)8fY1iZRA98Fj!tnSd_YBF4KaYCP
+zp<dZ4iBHDfYaBQB#HFi=`xlQtNFGIArDoTq7k|;G#YKPCv-nBYPDABAK2+YJC%MXn
+zesx5lzq4MUt#6@4Ch}Vw7WwX>A`hHsEEn|`BZ~U-OB2<)2Uej#T7z#*HDB1WtvEem
+Whi$kfcZodOOq(2e?D1q+UH>1tMYk0I
+
+literal 0
+HcmV?d00001
+

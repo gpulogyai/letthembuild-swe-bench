@@ -1,0 +1,41 @@
+{
+  "setup": "grok-run2",
+  "instance_id": "sympy__sympy-13974",
+  "repo": "sympy/sympy",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-20T23:31:09.084Z",
+  "wallSeconds": 1090,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "sympy/core/power.py",
+    "sympy/physics/quantum/tensorproduct.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": false,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "uncached": 278929,
+        "cacheRead": 2849664,
+        "cacheWrite": 0,
+        "output": 65193,
+        "total": 3193786
+      }
+    },
+    "total": 3193786,
+    "calls": 38,
+    "costUsd": null,
+    "complete": true
+  }
+}

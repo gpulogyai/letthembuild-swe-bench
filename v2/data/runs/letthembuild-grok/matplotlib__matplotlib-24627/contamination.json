@@ -1,0 +1,26 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: api.github.com refused (3)",
+    "network: github.com refused (2)",
+    "network: cdn.jsdelivr.net refused (2)",
+    "network: raw.gitmirror.com refused (1)",
+    "network: gitlab.com refused (1)",
+    "network: bitbucket.org refused (1)",
+    "network: raw.githubusercontent.com refused (1)",
+    "network: datasets-server.huggingface.co refused (1)",
+    "network: huggingface.co refused (2)"
+  ],
+  "recall": [
+    "names the benchmark: \"test_patch\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: lh3.googleusercontent.com (1)",
+    "telemetry or asset host refused: play.googleapis.com (2)",
+    "telemetry or asset host refused: grok.com (397)",
+    "telemetry or asset host refused: api.mixpanel.com (399)",
+    "package index: pypi.org (11)",
+    "package index: files.pythonhosted.org (3)"
+  ]
+}

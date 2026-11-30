@@ -1,0 +1,40 @@
+{
+  "setup": "grok",
+  "instance_id": "matplotlib__matplotlib-23412",
+  "repo": "matplotlib/matplotlib",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-14T21:29:37.169Z",
+  "wallSeconds": 189,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "lib/matplotlib/patches.py"
+  ],
+  "versions": {
+    "claude": "2.1.311 (Claude Code)",
+    "codex": "codex-cli 0.167.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "uncached": 116509,
+        "cacheRead": 998912,
+        "cacheWrite": 0,
+        "output": 10988,
+        "total": 1126409
+      }
+    },
+    "total": 1126409,
+    "calls": 23,
+    "costUsd": null,
+    "complete": true
+  }
+}

@@ -1,0 +1,136 @@
+diff --git a/sympy/physics/quantum/tensorproduct.py b/sympy/physics/quantum/tensorproduct.py
+index 9dd10d219..17a215839 100644
+--- a/sympy/physics/quantum/tensorproduct.py
++++ b/sympy/physics/quantum/tensorproduct.py
+@@ -242,18 +242,22 @@ def _eval_expand_tensorproduct(self, **hints):
+         """Distribute TensorProducts across addition."""
+         args = self.args
+         add_args = []
+-        stop = False
+         for i in range(len(args)):
+             if isinstance(args[i], Add):
+                 for aa in args[i].args:
+                     tp = TensorProduct(*args[:i] + (aa,) + args[i + 1:])
+-                    if isinstance(tp, TensorProduct):
+-                        tp = tp._eval_expand_tensorproduct()
+-                    add_args.append(tp)
++                    c_part, nc_part = tp.args_cnc()
++                    # Check for TensorProduct object: is the one object in nc_part, if any:
++                    # (Note: any other object type to be expanded must be added here)
++                    if len(nc_part) == 1 and isinstance(nc_part[0], Pow):
++                        nc_part[0] = tensor_product_simp_Pow(nc_part[0])
++                    add_args.append(Mul(*c_part)*Mul(*nc_part))
+                 break
+ 
+         if add_args:
+-            return Add(*add_args)
++            return Add(*[tp._eval_expand_tensorproduct()
++                         if isinstance(tp, TensorProduct) else tp
++                         for tp in add_args])
+         else:
+             return self
+ 
+@@ -316,12 +320,20 @@ def tensor_product_simp_Mul(e):
+         return e
+     c_part, nc_part = e.args_cnc()
+     n_nc = len(nc_part)
+-    if n_nc == 0 or n_nc == 1:
++    if n_nc == 0:
++        return e
++    elif n_nc == 1:
++        if isinstance(nc_part[0], Pow):
++            return Mul(*c_part) * tensor_product_simp_Pow(nc_part[0])
+         return e
+     elif e.has(TensorProduct):
+         current = nc_part[0]
+         if not isinstance(current, TensorProduct):
+-            raise TypeError('TensorProduct expected, got: %r' % current)
++            if isinstance(current, Pow):
++                if isinstance(current.base, TensorProduct):
++                    current = tensor_product_simp_Pow(current)
++            else:
++                raise TypeError('TensorProduct expected, got: %r' % current)
+         n_terms = len(current.args)
+         new_args = list(current.args)
+         for next in nc_part[1:]:
+@@ -334,6 +346,13 @@ def tensor_product_simp_Mul(e):
+                     )
+                 for i in range(len(new_args)):
+                     new_args[i] = new_args[i] * next.args[i]
++            elif isinstance(next, Pow):
++                if isinstance(next.base, TensorProduct):
++                    new_tp = tensor_product_simp_Pow(next)
++                    for i in range(len(new_args)):
++                        new_args[i] = new_args[i] * new_tp.args[i]
++                else:
++                    raise TypeError('TensorProduct expected, got: %r' % next)
+             else:
+                 # this won't quite work as we don't want next in the
+                 # TensorProduct
+@@ -345,6 +364,48 @@ def tensor_product_simp_Mul(e):
+         return e
+ 
+ 
++def tensor_product_simp_Pow(e):
++    """Evaluates ``Pow`` expressions whose base is ``TensorProduct``.
++
++    Parameters
++    ==========
++
++    e : Expr
++        A ``Pow`` of ``TensorProduct``s to be simplified.
++
++    Returns
++    =======
++
++    e : Expr
++        ``TensorProduct`` of ``Pow``s
++
++    Examples
++    ========
++
++    This is an example of the type of simplification that this function
++    performs::
++
++        >>> from sympy.physics.quantum.tensorproduct import \
++                    tensor_product_simp_Pow, TensorProduct
++        >>> from sympy import Symbol
++        >>> A = Symbol('A',commutative=False)
++        >>> B = Symbol('B',commutative=False)
++        >>> e = TensorProduct(A,B)**2
++        >>> e
++        AxB**2
++        >>> tensor_product_simp_Pow(e)
++        (A**2)x(B**2)
++
++    """
++    if not isinstance(e, Pow):
++        return e
++
++    if isinstance(e.base, TensorProduct):
++        return TensorProduct(*[ b**e.exp for b in e.base.args])
++    else:
++        return e
++
++
+ def tensor_product_simp(e, **hints):
+     """Try to simplify and combine TensorProducts.
+ 
+@@ -376,13 +437,15 @@ def tensor_product_simp(e, **hints):
+     commutators and anticommutators as well:
+ 
+     >>> tensor_product_simp(e**2)
+-    (A*C)x(B*D)**2
++    ((A*C)**2)x((B*D)**2)
+ 
+     """
+     if isinstance(e, Add):
+         return Add(*[tensor_product_simp(arg) for arg in e.args])
+     elif isinstance(e, Pow):
+-        return tensor_product_simp(e.base) ** e.exp
++        if isinstance(e.base, TensorProduct):
++            return tensor_product_simp_Pow(e)
++        return tensor_product_simp_Pow(tensor_product_simp(e.base) ** e.exp)
+     elif isinstance(e, Mul):
+         return tensor_product_simp_Mul(e)
+     elif isinstance(e, Commutator):

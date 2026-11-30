@@ -1,0 +1,40 @@
+{
+  "setup": "grok-run2",
+  "instance_id": "pytest-dev__pytest-7432",
+  "repo": "pytest-dev/pytest",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-21T08:22:45.711Z",
+  "wallSeconds": 127,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "src/_pytest/skipping.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "uncached": 96951,
+        "cacheRead": 243968,
+        "cacheWrite": 0,
+        "output": 8129,
+        "total": 349048
+      }
+    },
+    "total": 349048,
+    "calls": 11,
+    "costUsd": null,
+    "complete": true
+  }
+}

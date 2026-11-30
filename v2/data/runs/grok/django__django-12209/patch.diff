@@ -1,0 +1,103 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index e3b14a41a0..e85fe8f5d4 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -414,6 +414,14 @@ class Model(metaclass=ModelBase):
+ 
+         # Set up the storage for instance state
+         self._state = ModelState()
++        # pk values filled from a field default, so save() can distinguish them
++        # from an explicit primary key (including Model(pk=...)).
++        pk_default_values = {}
++        explicit_pk = (
++            'pk' in kwargs or
++            opts.pk.attname in kwargs or
++            (opts.pk.name != opts.pk.attname and opts.pk.name in kwargs)
++        )
+ 
+         # There is a rather weird disparity here; if kwargs, it's set, then args
+         # overrides it. It should be one or the other; don't duplicate the work
+@@ -447,6 +455,7 @@ class Model(metaclass=ModelBase):
+ 
+         for field in fields_iter:
+             is_related_object = False
++            from_default = False
+             # Virtual field
+             if field.attname not in kwargs and field.column is None:
+                 continue
+@@ -462,6 +471,7 @@ class Model(metaclass=ModelBase):
+                             val = kwargs.pop(field.attname)
+                         except KeyError:
+                             val = field.get_default()
++                            from_default = True
+                 else:
+                     try:
+                         val = kwargs.pop(field.attname)
+@@ -471,8 +481,10 @@ class Model(metaclass=ModelBase):
+                         # get_default() to be evaluated, and then not used.
+                         # Refs #12057.
+                         val = field.get_default()
++                        from_default = True
+             else:
+                 val = field.get_default()
++                from_default = True
+ 
+             if is_related_object:
+                 # If we are passed a related instance, set it using the
+@@ -484,6 +496,8 @@ class Model(metaclass=ModelBase):
+             else:
+                 if val is not _DEFERRED:
+                     _setattr(self, field.attname, val)
++                    if from_default and field.primary_key and field.has_default():
++                        pk_default_values[field.attname] = val
+ 
+         if kwargs:
+             property_names = opts._property_names
+@@ -499,6 +513,11 @@ class Model(metaclass=ModelBase):
+                     pass
+             for kwarg in kwargs:
+                 raise TypeError("%s() got an unexpected keyword argument '%s'" % (cls.__name__, kwarg))
++        # Model(pk=...) assigns the explicit value after the field default.
++        if explicit_pk:
++            pk_default_values.pop(opts.pk.attname, None)
++        if pk_default_values:
++            self._state.pk_default_values = pk_default_values
+         super().__init__()
+         post_init.send(sender=cls, instance=self)
+ 
+@@ -843,16 +862,32 @@ class Model(metaclass=ModelBase):
+         if pk_val is None:
+             pk_val = meta.pk.get_pk_value_on_save(self)
+             setattr(self, meta.pk.attname, pk_val)
++            # Generated during save, not supplied by the caller.
++            pk_from_default = True
++        else:
++            pk_defaults = getattr(self._state, 'pk_default_values', None)
++            if pk_defaults is None:
++                default_val = NOT_PROVIDED
++            else:
++                default_val = pk_defaults.get(meta.pk.attname, NOT_PROVIDED)
++            pk_from_default = (
++                default_val is not NOT_PROVIDED and default_val == pk_val
++            )
+         pk_set = pk_val is not None
+         if not pk_set and (force_update or update_fields):
+             raise ValueError("Cannot force an update in save() with no primary key.")
+         updated = False
+-        # Skip an UPDATE when adding an instance and primary key has a default.
++        # Skip an UPDATE when adding an instance whose primary key still comes
++        # from the field default. An explicit pk, including values loaded by
++        # fixtures (raw=True), must try UPDATE so an existing row is not
++        # inserted a second time.
+         if (
++            not raw and
+             not force_insert and
+             self._state.adding and
+-            self._meta.pk.default and
+-            self._meta.pk.default is not NOT_PROVIDED
++            pk_from_default and
++            meta.pk.default and
++            meta.pk.default is not NOT_PROVIDED
+         ):
+             force_insert = True
+         # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.
