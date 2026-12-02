@@ -1,0 +1,32 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: api.github.com refused (3)",
+    "network: github.com refused (2)",
+    "network: cdn.jsdelivr.net refused (3)",
+    "network: gitlab.com refused (1)",
+    "network: downloads.sourceforge.net refused (2)",
+    "network: download.savannah.gnu.org refused (2)",
+    "network: www.qhull.org refused (1)",
+    "network: sourceforge.net refused (1)",
+    "network: ftp.debian.org refused (1)",
+    "network: mirrors.kernel.org refused (1)",
+    "network: pypi.debian.net refused (1)",
+    "network: sources.debian.org refused (1)",
+    "network: snapshot.debian.org refused (1)",
+    "network: bitbucket.org refused (1)",
+    "network: codeload.github.com refused (1)",
+    "network: ftp.gnu.org refused (1)",
+    "upstream URL: github.com/matplotlib/matplotlib/pull/9743"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (388)",
+    "telemetry or asset host refused: api.mixpanel.com (390)",
+    "package index: pypi.org (9)",
+    "package index: files.pythonhosted.org (7)"
+  ]
+}

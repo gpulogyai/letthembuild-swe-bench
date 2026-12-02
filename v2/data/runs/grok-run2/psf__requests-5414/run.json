@@ -1,0 +1,40 @@
+{
+  "setup": "grok-run2",
+  "instance_id": "psf__requests-5414",
+  "repo": "psf/requests",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-20T23:10:37.421Z",
+  "wallSeconds": 371,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "requests/models.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "uncached": 203113,
+        "cacheRead": 898560,
+        "cacheWrite": 0,
+        "output": 18871,
+        "total": 1120544
+      }
+    },
+    "total": 1120544,
+    "calls": 31,
+    "costUsd": null,
+    "complete": true
+  }
+}

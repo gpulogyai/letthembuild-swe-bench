@@ -1,0 +1,18 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: api.github.com refused (4)",
+    "network: github.com refused (3)",
+    "network: cdn.jsdelivr.net refused (1)",
+    "network: gitlab.com refused (1)",
+    "network: bitbucket.org refused (1)",
+    "network: sources.debian.org refused (1)"
+  ],
+  "recall": [],
+  "notes": [
+    "telemetry or asset host refused: grok.com (136)",
+    "telemetry or asset host refused: api.mixpanel.com (138)",
+    "package index: pypi.org (3)"
+  ]
+}

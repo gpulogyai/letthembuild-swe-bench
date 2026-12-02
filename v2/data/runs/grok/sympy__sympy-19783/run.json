@@ -1,0 +1,41 @@
+{
+  "setup": "grok",
+  "instance_id": "sympy__sympy-19783",
+  "repo": "sympy/sympy",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-15T04:58:31.616Z",
+  "wallSeconds": 784,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "sympy/physics/quantum/dagger.py",
+    "sympy/physics/quantum/operator.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "uncached": 162709,
+        "cacheRead": 3302016,
+        "cacheWrite": 0,
+        "output": 44021,
+        "total": 3508746
+      }
+    },
+    "total": 3508746,
+    "calls": 48,
+    "costUsd": null,
+    "complete": true
+  }
+}

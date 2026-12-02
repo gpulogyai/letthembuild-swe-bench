@@ -1,0 +1,29 @@
+diff --git a/CHANGES b/CHANGES
+index 7037723fe..be04aa855 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -65,6 +65,8 @@ Features added
+ Bugs fixed
+ ----------
+ 
++* #10323: literalinclude: ``:prepend:`` and ``:append:`` options do not work
++  with the ``:dedent:`` option
+ * #10279: autodoc: Default values for keyword only arguments in overloaded
+   functions are rendered as a string literal
+ * #10236: html search: objects are duplicated in search result
+diff --git a/sphinx/directives/code.py b/sphinx/directives/code.py
+index dc44ed314..9437fe9a5 100644
+--- a/sphinx/directives/code.py
++++ b/sphinx/directives/code.py
+@@ -224,9 +224,9 @@ class LiteralIncludeReader:
+                        self.start_filter,
+                        self.end_filter,
+                        self.lines_filter,
++                       self.dedent_filter,
+                        self.prepend_filter,
+-                       self.append_filter,
+-                       self.dedent_filter]
++                       self.append_filter]
+             lines = self.read_file(self.filename, location=location)
+             for func in filters:
+                 lines = func(lines, location=location)

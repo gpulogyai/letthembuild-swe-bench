@@ -1,0 +1,16 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "upstream URL: github.com/pydata/xarray/pull/4292"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (176)",
+    "telemetry or asset host refused: api.mixpanel.com (178)",
+    "package index: pypi.org (7)",
+    "package index: files.pythonhosted.org (6)"
+  ]
+}

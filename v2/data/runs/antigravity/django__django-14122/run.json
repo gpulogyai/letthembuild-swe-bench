@@ -1,0 +1,41 @@
+{
+  "setup": "antigravity",
+  "instance_id": "django__django-14122",
+  "repo": "django/django",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-15T06:05:49.506Z",
+  "wallSeconds": 637,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "django/db/models/sql/compiler.py"
+  ],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.9",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "gemini:gemini-4-argon-high": {
+        "uncached": 191098,
+        "cacheRead": 3852685,
+        "cacheWrite": 0,
+        "output": 43721,
+        "total": 4087504,
+        "reportedTotal": 215999
+      }
+    },
+    "total": 4087504,
+    "calls": 1,
+    "costUsd": null,
+    "complete": true
+  }
+}

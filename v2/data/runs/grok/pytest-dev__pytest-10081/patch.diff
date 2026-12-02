@@ -1,0 +1,27 @@
+diff --git a/changelog/10081.bugfix.rst b/changelog/10081.bugfix.rst
+new file mode 100644
+index 000000000..807c90702
+--- /dev/null
++++ b/changelog/10081.bugfix.rst
+@@ -0,0 +1 @@
++``--pdb`` no longer calls :meth:`unittest.TestCase.tearDown` for tests skipped with ``@unittest.skip`` on the class.
+diff --git a/src/_pytest/unittest.py b/src/_pytest/unittest.py
+index 851e4943b..755cafdda 100644
+--- a/src/_pytest/unittest.py
++++ b/src/_pytest/unittest.py
+@@ -316,7 +316,14 @@ class TestCaseFunction(Function):
+             # Arguably we could always postpone tearDown(), but this changes the moment where the
+             # TestCase instance interacts with the results object, so better to only do it
+             # when absolutely needed.
+-            if self.config.getoption("usepdb") and not _is_skipped(self.obj):
++            # @unittest.skip can be applied to the test method or the whole class.
++            # unittest itself will not call tearDown() in either case, so postponing it
++            # would run tearDown() for a test that never ran (#10081).
++            if (
++                self.config.getoption("usepdb")
++                and not _is_skipped(self.obj)
++                and not _is_skipped(self._testcase.__class__)
++            ):
+                 self._explicit_tearDown = self._testcase.tearDown
+                 setattr(self._testcase, "tearDown", lambda *args: None)
+ 

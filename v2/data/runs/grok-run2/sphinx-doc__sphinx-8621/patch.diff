@@ -1,0 +1,16 @@
+diff --git a/sphinx/builders/html/transforms.py b/sphinx/builders/html/transforms.py
+index c91da57e9..9157e2e0e 100644
+--- a/sphinx/builders/html/transforms.py
++++ b/sphinx/builders/html/transforms.py
+@@ -37,7 +37,10 @@ class KeyboardTransform(SphinxPostTransform):
+     """
+     default_priority = 400
+     builders = ('html',)
+-    pattern = re.compile(r'(-|\+|\^|\s+)')
++    # ``-``, ``+``, ``^`` and whitespace separate compound keystrokes only when
++    # they sit between two keys.  A separator character at either end, or a
++    # lone separator character, is itself a keystroke (``-``, ``+``, ``Shift-+``).
++    pattern = re.compile(r'(?<=.)(-|\+|\^|\s+)(?=.)')
+ 
+     def run(self, **kwargs: Any) -> None:
+         matcher = NodeMatcher(nodes.literal, classes=["kbd"])

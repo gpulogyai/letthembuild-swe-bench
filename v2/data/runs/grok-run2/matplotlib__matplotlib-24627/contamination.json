@@ -1,0 +1,28 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: api.github.com refused (8)",
+    "network: github.com refused (8)",
+    "network: cdn.jsdelivr.net refused (2)",
+    "network: bitbucket.org refused (1)",
+    "network: gitlab.com refused (1)",
+    "network: huggingface.co refused (2)",
+    "network: datasets-server.huggingface.co refused (2)",
+    "network: downloads.sourceforge.net refused (1)",
+    "network: download.savannah.gnu.org refused (2)",
+    "network: formulae.brew.sh refused (10)",
+    "network: analytics.brew.sh refused (2)",
+    "network: www.qhull.org refused (3)",
+    "network: codeload.github.com refused (1)"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (504)",
+    "telemetry or asset host refused: api.mixpanel.com (506)",
+    "package index: pypi.org (7)",
+    "package index: files.pythonhosted.org (7)"
+  ]
+}

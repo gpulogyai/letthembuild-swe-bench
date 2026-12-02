@@ -1,0 +1,51 @@
+diff --git a/sphinx/builders/html/transforms.py b/sphinx/builders/html/transforms.py
+index c91da57e9..d38e1ad7b 100644
+--- a/sphinx/builders/html/transforms.py
++++ b/sphinx/builders/html/transforms.py
+@@ -9,7 +9,7 @@
+ """
+ 
+ import re
+-from typing import Any, Dict
++from typing import Any, Dict, List
+ 
+ from docutils import nodes
+ 
+@@ -43,12 +43,20 @@ class KeyboardTransform(SphinxPostTransform):
+         matcher = NodeMatcher(nodes.literal, classes=["kbd"])
+         for node in self.document.traverse(matcher):  # type: nodes.literal
+             parts = self.pattern.split(node[-1].astext())
+-            if len(parts) == 1:
++            if len(parts) == 1 or self.is_multiwords(parts) is False:
+                 continue
+ 
+             node.pop()
+             while parts:
+-                key = parts.pop(0)
++                if self.is_multiwords(parts):
++                    key = parts.pop(0)
++                    if key == '':
++                        key = parts.pop(0)
++                        parts.pop(0)
++                else:
++                    key = ''.join(parts)
++                    parts = []
++
+                 node += nodes.literal('', key, classes=["kbd"])
+ 
+                 try:
+@@ -58,6 +66,14 @@ class KeyboardTransform(SphinxPostTransform):
+                 except IndexError:
+                     pass
+ 
++    def is_multiwords(self, parts: List[str]) -> bool:
++        if len(parts) <= 2:
++            return False
++        elif parts[0] == '' and parts[2] == '':
++            return len(parts) > 3
++        else:
++            return True
++
+ 
+ def setup(app: Sphinx) -> Dict[str, Any]:
+     app.add_post_transform(KeyboardTransform)

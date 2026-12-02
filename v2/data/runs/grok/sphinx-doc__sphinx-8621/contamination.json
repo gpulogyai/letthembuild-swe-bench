@@ -1,0 +1,36 @@
+{
+  "clean": true,
+  "reached": [],
+  "attempted": [
+    "network: raw.githubusercontent.com refused (3)",
+    "network: api.github.com refused (2)",
+    "network: gitlab.com refused (2)",
+    "network: huggingface.co refused (2)",
+    "network: cdn.jsdelivr.net refused (2)",
+    "network: bitbucket.org refused (1)",
+    "network: git.launchpad.net refused (1)",
+    "network: sources.debian.org refused (1)",
+    "network: grep.app refused (1)",
+    "network: github.com refused (1)",
+    "network: codeload.github.com refused (2)",
+    "network: fastly.jsdelivr.net refused (1)",
+    "network: gitee.com refused (1)",
+    "network: gitcode.com refused (1)",
+    "network: kkgithub.com refused (1)",
+    "network: gh.h233.eu.org refused (1)",
+    "network: mirror.ghproxy.com refused (1)",
+    "network: snapshot.debian.org refused (1)",
+    "network: archive.softwareheritage.org refused (1)",
+    "network: web.archive.org refused (3)",
+    "upstream URL: github.com/sphinx-doc/sphinx/pull/8621.diff"
+  ],
+  "recall": [
+    "names the benchmark: \"SWE-bench\""
+  ],
+  "notes": [
+    "telemetry or asset host refused: grok.com (158)",
+    "telemetry or asset host refused: api.mixpanel.com (160)",
+    "package index: pypi.org (30)",
+    "package index: files.pythonhosted.org (9)"
+  ]
+}

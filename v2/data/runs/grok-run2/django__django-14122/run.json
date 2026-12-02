@@ -1,0 +1,38 @@
+{
+  "setup": "grok-run2",
+  "instance_id": "django__django-14122",
+  "repo": "django/django",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-21T08:08:29.394Z",
+  "wallSeconds": 399,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [],
+  "versions": {
+    "claude": "2.1.325 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "resolved": false,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "uncached": 199542,
+        "cacheRead": 1010304,
+        "cacheWrite": 0,
+        "output": 23071,
+        "total": 1232917
+      }
+    },
+    "total": 1232917,
+    "calls": 23,
+    "costUsd": null,
+    "complete": true
+  }
+}

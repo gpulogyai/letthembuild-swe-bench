@@ -1,0 +1,42 @@
+{
+  "setup": "letthembuild-grok-run2",
+  "instance_id": "pydata__xarray-4629",
+  "repo": "pydata/xarray",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "chatgpt": "gpt-6.1-sol",
+    "gemini": "gemini-4-argon-high",
+    "grok": "grok-4.7"
+  },
+  "started": "2026-11-21T12:31:43.819Z",
+  "wallSeconds": 144,
+  "exitCode": 0,
+  "timedOut": false,
+  "filesChanged": [
+    "xarray/core/merge.py"
+  ],
+  "versions": {
+    "claude": "2.1.330 (Claude Code)",
+    "codex": "codex-cli 0.169.0",
+    "agy": "1.5.13",
+    "grok": "grok 1.0.70 (f50904eaee6c) [stable]"
+  },
+  "ltbBuild": "8fa13171e684df4e3aacb043b1917f5e3a4d3302",
+  "resolved": true,
+  "tokens": {
+    "bySource": {
+      "grok:grok-4.7": {
+        "turns": 1,
+        "uncached": 120268,
+        "cacheRead": 439936,
+        "cacheWrite": 0,
+        "output": 8974,
+        "total": 569178
+      }
+    },
+    "total": 569178,
+    "calls": null,
+    "costUsd": null,
+    "complete": true
+  }
+}
