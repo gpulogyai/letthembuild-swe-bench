@@ -1,18 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 352" width="820" role="img">
-<rect width="820" height="352" rx="14" fill="#1a1d22"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 530" width="820" role="img">
+<rect width="820" height="530" rx="14" fill="#1a1d22"/>
 <rect x="20" y="16" width="14" height="14" rx="3" fill="#a9b0ba" fill-opacity="0.4"/><text x="42" y="28" font-family="-apple-system, 'Segoe UI', 'Instrument Sans', system-ui, sans-serif" font-size="14" fill="#a9b0ba">the model's own CLI</text>
 <rect x="210" y="16" width="14" height="14" rx="3" fill="#a9b0ba"/><text x="232" y="28" font-family="-apple-system, 'Segoe UI', 'Instrument Sans', system-ui, sans-serif" font-size="14" fill="#a9b0ba">LetThemBuild: one seat, or one model writing and another reviewing</text>
-<line x1="222" x2="222" y1="52" y2="296" stroke="#2c3138"/>
-<text x="222" y="314" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" fill="#a9b0ba">0%</text>
-<line x1="324" x2="324" y1="52" y2="296" stroke="#2c3138"/>
-<text x="324" y="314" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" fill="#a9b0ba">50%</text>
-<line x1="426" x2="426" y1="52" y2="296" stroke="#2c3138"/>
-<text x="426" y="314" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" fill="#a9b0ba">100%</text>
-<line x1="528" x2="528" y1="52" y2="296" stroke="#2c3138"/>
-<text x="528" y="314" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" fill="#a9b0ba">150%</text>
-<line x1="630" x2="630" y1="52" y2="296" stroke="#2c3138"/>
-<text x="630" y="314" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" fill="#a9b0ba">200%</text>
+<line x1="222" x2="222" y1="52" y2="456" stroke="#2c3138"/>
+<text x="222" y="474" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" fill="#a9b0ba">0%</text>
+<line x1="324" x2="324" y1="52" y2="456" stroke="#2c3138"/>
+<text x="324" y="474" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" fill="#a9b0ba">50%</text>
+<line x1="426" x2="426" y1="52" y2="456" stroke="#2c3138"/>
+<text x="426" y="474" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" fill="#a9b0ba">100%</text>
+<line x1="528" x2="528" y1="52" y2="456" stroke="#2c3138"/>
+<text x="528" y="474" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" fill="#a9b0ba">150%</text>
+<line x1="630" x2="630" y1="52" y2="456" stroke="#2c3138"/>
+<text x="630" y="474" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" fill="#a9b0ba">200%</text>
 <line x1="0" x2="820" y1="172" y2="172" stroke="#2c3138" stroke-dasharray="3 4"/>
+<line x1="0" x2="820" y1="292" y2="292" stroke="#2c3138" stroke-dasharray="3 4"/>
+<line x1="0" x2="820" y1="372" y2="372" stroke="#2c3138" stroke-dasharray="3 4"/>
 <text x="210" y="77" text-anchor="end" font-family="-apple-system, 'Segoe UI', 'Instrument Sans', system-ui, sans-serif" font-size="13.5" fill="#eceef1">Claude Code</text>
 <path d="M222,61H422a4,4 0 0 1 4,4V79a4,4 0 0 1 -4,4H222Z" fill="#d96f32" fill-opacity="0.4"/>
 <text x="434" y="76.5" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" fill="#eceef1">13.2M</text>
@@ -33,5 +35,18 @@
 <rect x="222" y="261" width="197.86527250932897" height="22" fill="#12a07c"/>
 <path d="M421.865272509329,261H610.8613361169369a4,4 0 0 1 4,4V279a4,4 0 0 1 -4,4H421.865272509329Z" fill="#d96f32"/>
 <text x="622.8613361169369" y="276.5" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" fill="#eceef1" font-weight="600">13.5M  (+93%)</text>
-<text x="20" y="338" font-family="-apple-system, 'Segoe UI', 'Instrument Sans', system-ui, sans-serif" font-size="12.5" fill="#a9b0ba">Tokens, mean of two runs, relative to the writer's own CLI; two-seat bars split by seat. * Brief settled after the pre-registered run.</text>
+<text x="210" y="317" text-anchor="end" font-family="-apple-system, 'Segoe UI', 'Instrument Sans', system-ui, sans-serif" font-size="13.5" fill="#eceef1">Antigravity CLI</text>
+<path d="M222,301H422a4,4 0 0 1 4,4V319a4,4 0 0 1 -4,4H222Z" fill="#3399d6" fill-opacity="0.4"/>
+<text x="434" y="316.5" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" fill="#eceef1">160M, 46 issues†</text>
+<text x="210" y="357" text-anchor="end" font-family="-apple-system, 'Segoe UI', 'Instrument Sans', system-ui, sans-serif" font-size="13.5" fill="#eceef1">LTB · Gemini</text>
+<path d="M222,341H332.76641221878305a4,4 0 0 1 4,4V359a4,4 0 0 1 -4,4H222Z" fill="#3399d6"/>
+<text x="344.76641221878305" y="356.5" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" fill="#eceef1" font-weight="600">90.3M  (−44%)</text>
+<text x="210" y="397" text-anchor="end" font-family="-apple-system, 'Segoe UI', 'Instrument Sans', system-ui, sans-serif" font-size="13.5" fill="#eceef1">Grok CLI</text>
+<path d="M222,381H422a4,4 0 0 1 4,4V399a4,4 0 0 1 -4,4H222Z" fill="#e8e8e8" fill-opacity="0.4"/>
+<text x="434" y="396.5" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" fill="#eceef1">133M</text>
+<text x="210" y="437" text-anchor="end" font-family="-apple-system, 'Segoe UI', 'Instrument Sans', system-ui, sans-serif" font-size="13.5" fill="#eceef1">LTB · Grok</text>
+<path d="M222,421H384.42963772608016a4,4 0 0 1 4,4V439a4,4 0 0 1 -4,4H222Z" fill="#e8e8e8"/>
+<text x="396.42963772608016" y="436.5" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" fill="#eceef1" font-weight="600">108M  (−18%)</text>
+<text x="20" y="498" font-family="-apple-system, 'Segoe UI', 'Instrument Sans', system-ui, sans-serif" font-size="12.5" fill="#a9b0ba">Tokens, mean of two runs, relative to the writer's own CLI; two-seat bars split by seat. * Brief settled after the pre-registered run.</text>
+<text x="20" y="516" font-family="-apple-system, 'Segoe UI', 'Instrument Sans', system-ui, sans-serif" font-size="12.5" fill="#a9b0ba">Gemini and Grok are the pre-registered runs. † Four issues have no counted Gemini seat run and are left out on both sides.</text>
 </svg>

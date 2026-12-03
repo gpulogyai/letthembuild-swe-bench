@@ -128,3 +128,6 @@ as "no detectable difference" unless the interval excludes zero. All four models
   path inside that environment's files is replaced, as it is everywhere else; the fix itself is unchanged. The
   Mac's name, printed once in a Gemini transcript, and two entries of the shell's search path that named other
   installed tools are removed.
+- 2026-12-03, charts: the two held-out charts draw Gemini and Grok, from the same pre-registered runs as the table.
+  The Gemini pair is drawn over the 46 issues where both sides have a counted run, as the token comparison is. No
+  figure changed.
