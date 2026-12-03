@@ -37,5 +37,12 @@
     "calls": 1,
     "costUsd": null,
     "complete": true
+  },
+  "workspace": {
+    "newest": "51ef2a66c4e0896eab7d2b03e3dfb3963e338e3c 2020-12-15T17:40:37+01:00",
+    "refs": [
+      "refs/heads/main"
+    ],
+    "commits": 3421
   }
 }

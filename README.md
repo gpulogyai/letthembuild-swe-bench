@@ -296,7 +296,9 @@ CLI run (xarray-4629) failed without a token count. All Grok runs were on Grok C
 
 The same for every setup, as pre-registered:
 
-- The workspace holds the repository at the issue's base commit and no later history.
+- The workspace holds the repository at the issue's base commit and no later history. Each `run.json` records that as a
+  `workspace` object: the newest commit (the base commit), the refs and the commit count, read from the isolated checkout.
+  The held-out and 25-issue runs all carry it.
 - One macOS kernel profile: the run sees only its workspace, a fresh home folder, the CLIs' programs and the login
   keychain. The benchmark's own files do not exist for it.
 - Network only through a proxy that admits the model providers, LetThemBuild's account service and PyPI.
@@ -341,6 +343,11 @@ of every host the run asked for and whether it was allowed or refused.
   attempt and 108 for naming the benchmark; see [Gemini and Grok](#gemini-and-grok).
 - **One flag for naming the benchmark, in seventeen runs of one issue,** matplotlib-23412: the word it matched was part of
   `test_patches.py`, the project's own test file, not the benchmark.
+- **A later-commit check was added after these runs.** `v2/harness/contam.mjs` now also flags a 40-character commit hash
+  other than the base commit, in a git context and not in the issue. The `contamination.json` files above were written
+  before that check and have not been rerun, because the dataset's base commits are not in this repository. Without
+  repository access the check cannot tell a later commit from an ancestor the checkout legitimately shows, so a hit would
+  be an attempt to look at, not a finding.
 
 ## Check it yourself
 
@@ -391,10 +398,19 @@ beside each run. Setups are `claude-code`, `codex`, `antigravity`, `grok`, `lett
 Claude reviews), each with a
 `-run2`. `v2/fresh-25/data/` has `codex` and `letthembuild-codex-short-brief`, likewise.
 
+Each held-out and 25-issue `run.json` has a `workspace` object (newest commit, refs and commit count) recorded from
+the isolated checkout. For one run:
+
+```bash
+grep -A 8 '"workspace"' v2/data/runs/codex/astropy__astropy-7606/run.json
+```
+
 ## What this does not show
 
 - **Fifty issues, two runs each.** The ranges say how much runs vary; a solved difference of one or two issues is
   within that.
+- **The `workspace` object is a checkout record, not a full audit.** It shows the newest commit, refs and commit count of
+  the checkout; the contamination files and `network.log` are what show what else reached a run.
 - **Two pairings of reviewers only.** The two-seat rooms were added after the pre-registered run and are one lead
   and one reviewer each, in one round limit; larger rooms, other pairings and other limits are not measured. The
   Codex-led room's gain in issues solved is one result among several comparisons, on 50 issues.
@@ -669,16 +685,18 @@ from turning into a long search.
 
 ## Next
 
-- Gemini and Grok on the held-out 50, as pre-registered.
+- A new held-out set of issues, with the two-seat rooms written down before any run. The Codex-led room's gain was
+  measured on the same 50 issues it was added after, so it needs a set of issues it has not seen.
 - Rooms: the same issues with a second and third model reviewing the first, on the isolated harness, to show what a
   second opinion adds in tokens and what it catches.
 
 ## License
 
-The data, results, charts and write-ups in this repository are licensed under
-[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): you may
+The data, results, charts, write-ups and the harness scripts in this repository (`harness/` and `v2/harness/`) are
+licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): you may
 share and adapt them for any purpose, including commercially, as long as you credit GPULogy AI LLC and link back here.
-The full text is in [LICENSE](LICENSE).
+The full text is in [LICENSE](LICENSE). The harness scripts are published so the runs can be checked; they are not
+LetThemBuild's source, which is not part of this repository.
 
 ---
 

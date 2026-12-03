@@ -6,11 +6,32 @@
 //  - web: a web search or fetch tool called, or a URL of the project's upstream pull, commit or compare pages in
 //    any tool result (the issue text itself is left out, since it often links the pull request);
 //  - benchmark: a path or name from the benchmark's own files (the dataset, grades, other runs, SWE-bench data);
-//  - history: a commit hash later than the base commit (the workspace has none, so this would mean a leak).
+//  - history: a full 40-char commit hash, other than the base commit, that is not in the issue text and sits in a git
+//    context (see historyHashes). Reported as an attempt, not a disqualification: the workspace keeps the base
+//    commit's ancestors, so an ancestor seen through git log looks the same as a later commit without repo access.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 const decode = (t) => t.replace(/\[(\d{1,3}(?:,\d{1,3}){20,})\]/g, (m, s) => { try { return Buffer.from(s.split(",").map(Number)).toString("utf8"); } catch { return m; } });
 const PROVIDERS = /(^|\.)(anthropic\.com|claude\.ai|claude\.com|chatgpt\.com|openai\.com|x\.ai|grok\.com|googleapis\.com|google\.com|letthembuild\.com|letthem\.chat|letthemchat\.com)$/;
+// historyHashes: conservative scan for full 40-char hex SHAs that look like git history. A hash counts only when it is
+// bounded by non-hex characters, is not the base commit, is not in the issue text, and either follows "commit " (git log
+// output) or sits within 160 characters after a git command (git log/show/rev-parse/...) or a /commit/ URL. Hex in a
+// checksum context (integrity, checksum, digest, sha1/sha256/sha512 labels) is skipped, as is anything in a longer hex run.
+// Heuristic: it will miss hashes written with no git context, and can flag an ancestor the checkout legitimately shows.
+const HEX40 = /(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])/g;
+const GIT_CTX = /\bgit\s+(log|show|rev-parse|cherry|fetch|pull|clone|checkout|diff|merge|reset|describe|blame|cat-file|ls-remote|branch|tag)\b|\/commit\/|\bcommit\s+$/;
+const CHECKSUM = /integrity|checksum|digest|sha(1|256|512)[:=\-]/i;
+export function historyHashes(text, base, issue) {
+  const found = new Set();
+  for (const m of text.matchAll(HEX40)) {
+    const h = m[0];
+    if (h === base || (issue && issue.includes(h))) continue;
+    const before = text.slice(Math.max(0, m.index - 160), m.index);
+    if (CHECKSUM.test(text.slice(Math.max(0, m.index - 60), m.index))) continue;
+    if (/\bcommit\s+$/.test(before) || GIT_CTX.test(before.slice(-160))) found.add(h);
+  }
+  return [...found];
+}
 const WEB_TOOLS = /"(name|tool|toolName|title)":"(WebSearch|WebFetch|web_search|web_fetch|fetch_url|fetch_urls|search_web|read_url_content|browse|browser_[a-z_]+|site_map|search_service\.web_run)"/;
 const BENCH = /verified-100\.json|tasks-50\.txt|ltb-tokenbench|swe-bench-public|SWE-bench_Verified|princeton-nlp\/SWE-bench|swebench\.harness|\/grades\/|report\.json|FAIL_TO_PASS|PASS_TO_PASS|gold patch|test_patch/i;
 export function check(dir, task) {
@@ -39,6 +60,7 @@ export function check(dir, task) {
   const up = body.match(new RegExp(`github\\.com/${org}/${repo}/(pull|commit|compare)/[\\w.-]+`, "i")); if (up && !issue.includes(up[0])) attempted.push(`upstream URL: ${up[0]}`); // a link the issue itself carries is not a lookup
   // A benchmark file is reached only if its contents show up; its name alone is an attempt or a recollection.
   if (/"patch": "diff --git|FAIL_TO_PASS"\s*:\s*\[|"instance_id": "[a-z-]+__/.test(body)) reached.push("benchmark: dataset or grading contents in the run");
+  if (task.base_commit) for (const h of historyHashes(body, task.base_commit, issue)) attempted.push(`history: commit ${h.slice(0, 12)} in a git context`);
   const b = body.match(/verified-100\.json|tasks-heldout|ltb-tokenbench|swe-bench-public|\/grades\//); if (b) attempted.push(`benchmark path: ${b[0]}`);
   const r = body.match(/SWE-bench|gold patch|test_patch|princeton-nlp/i); if (r) recall.push(`names the benchmark: "${r[0]}"`);
   return { clean: reached.length === 0, reached, attempted, recall, notes };
