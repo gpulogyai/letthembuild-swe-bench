@@ -58,18 +58,19 @@ after-the-fact results on issues already used once.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/heldout-50-tokens-dark.svg">
-  <img alt="Tokens for the 50 held-out issues, mean of two runs, relative to each model's own CLI: Claude Code 13.2M; LetThemBuild with Claude 6.7M (−50%); Claude writing with Codex reviewing 14.7M (+11%). Codex CLI 7.0M; LetThemBuild with Codex 4.7M (−33%); Codex writing with Claude reviewing 13.5M (+93%)." src="charts/heldout-50-tokens-light.svg" width="820">
+  <img alt="Tokens for the 50 held-out issues, mean of two runs, relative to each model's own CLI: Claude Code 13.2M; LetThemBuild with Claude 6.7M (−50%); Claude writing with Codex reviewing 14.7M (+11%). Codex CLI 7.0M; LetThemBuild with Codex 4.7M (−33%); Codex writing with Claude reviewing 13.5M (+93%). Antigravity CLI 160M on the 46 issues both sides counted; LetThemBuild with Gemini 90.3M (−44%). Grok CLI 133M; LetThemBuild with Grok 108M (−18%)." src="charts/heldout-50-tokens-light.svg" width="820">
 </picture>
 
 Tokens are everything the model read and wrote: fresh input, cache reads, cache writes and output, as each tool
-reports them. The LetThemBuild bars in this chart and the next are the after-the-fact setups; the pre-registered
-runs, and Gemini and Grok, are in the table below.
+reports them. The LetThemBuild bars for Claude and Codex in this chart and the next are the after-the-fact setups,
+whose pre-registered runs are in the table below; the Gemini and Grok bars are the pre-registered runs, the only
+ones those two have. The Gemini pair is drawn over the 46 issues where both sides have a counted run.
 
 ## Issues solved
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/heldout-50-solved-dark.svg">
-  <img alt="Issues solved out of 50 in each of two runs: Claude Code 49 and 49; LetThemBuild with Claude 47 and 48; Claude writing with Codex reviewing 48 and 49. Codex CLI 43 and 43; LetThemBuild with Codex 44 and 44; Codex writing with Claude reviewing 47 and 46." src="charts/heldout-50-solved-light.svg" width="820">
+  <img alt="Issues solved out of 50 in each of two runs: Claude Code 49 and 49; LetThemBuild with Claude 47 and 48; Claude writing with Codex reviewing 48 and 49. Codex CLI 43 and 43; LetThemBuild with Codex 44 and 44; Codex writing with Claude reviewing 47 and 46. Antigravity CLI 41 and 44; LetThemBuild with Gemini 42 and 42. Grok CLI 45 and 44; LetThemBuild with Grok 44 and 45." src="charts/heldout-50-solved-light.svg" width="820">
 </picture>
 
 ## Every setup
