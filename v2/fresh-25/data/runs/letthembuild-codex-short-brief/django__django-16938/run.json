@@ -38,5 +38,12 @@
     "calls": null,
     "costUsd": null,
     "complete": true
+  },
+  "workspace": {
+    "newest": "1136aa5005f0ae70fea12796b7e37d6f027b9263 2023-06-03T12:01:15+02:00",
+    "refs": [
+      "refs/heads/main"
+    ],
+    "commits": 31745
   }
 }

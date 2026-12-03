@@ -36,5 +36,12 @@
     "calls": 10,
     "costUsd": null,
     "complete": true
+  },
+  "workspace": {
+    "newest": "b34751b7ed02b2cfcc36037fb729d4360480a299 2019-05-06T09:41:46+02:00",
+    "refs": [
+      "refs/heads/main"
+    ],
+    "commits": 23956
   }
 }
